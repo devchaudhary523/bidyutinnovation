@@ -1,7 +1,7 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import { blurIn } from '../blurIn'
 import { LINKS, SITE } from '../links'
+import { useIntro, useRevealed } from '../splash'
 import ScrollBend from './ScrollBend'
 
 const caps = 'text-[11px] font-semibold tracking-[0.18em] uppercase'
@@ -21,9 +21,10 @@ function Plus({ open }) {
 }
 
 function ContactButton({ className = '' }) {
+  const intro = useIntro()
   return (
     <a href={`${SITE}/contact`} className={`items-center justify-center rounded-[4px] bg-brand px-8 py-3.5 text-white transition-colors hover:bg-brand-dark ${caps} ${className}`}>
-      <motion.span {...blurIn} custom={0.7}>
+      <motion.span {...intro} custom={0.7}>
         Contact
       </motion.span>
     </a>
@@ -48,6 +49,8 @@ function Shape() {
 
 export default function Navbar() {
   const ref = useRef(null)
+  const intro = useIntro()
+  const revealed = useRevealed()
   const [menu, setMenu] = useState(null) // label of the open desktop dropdown
   const [mobileOpen, setMobileOpen] = useState(false)
   const [section, setSection] = useState(null) // open group in the mobile menu
@@ -81,7 +84,7 @@ export default function Navbar() {
       <motion.header
         ref={ref}
         initial={{ y: '-100%' }}
-        animate={{ y: 0 }}
+        animate={{ y: revealed ? 0 : '-100%' }}
         transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
         className="pointer-events-none fixed inset-x-0 top-0 z-30 h-(--side) text-[#0b1118] [--end:9.5rem] [--mid:2rem] [--side:3.5rem] lg:[--end:12.5rem] lg:[--mid:2.875rem] lg:[--side:4.5rem] xl:[--end:16.25rem]"
       >
@@ -90,7 +93,7 @@ export default function Navbar() {
 
         <a href={SITE} aria-label="Bidyut Innovations home" className="pointer-events-auto absolute top-0 left-0 flex h-(--side) items-center gap-2.5 pl-5 lg:pl-8 xl:pl-20">
           <img src="/brand/bidyut-logo.png" alt="" width="28" height="28" />
-          <motion.span {...blurIn} custom={0.2} className="font-display text-base font-semibold tracking-wide">
+          <motion.span {...intro} custom={0.2} className="font-display text-base font-semibold tracking-wide">
             BIDYUT
           </motion.span>
         </a>
@@ -105,7 +108,7 @@ export default function Navbar() {
               onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(null)}
             >
               <a href={href} onFocus={() => setMenu(children ? label : null)} aria-expanded={children ? menu === label : undefined} className={`group ${caps}`}>
-                <motion.span {...blurIn} custom={0.3 + i * 0.08} className="block border-b border-transparent py-1 transition-colors group-hover:border-current">
+                <motion.span {...intro} custom={0.3 + i * 0.08} className="block border-b border-transparent py-1 transition-colors group-hover:border-current">
                   {label}
                 </motion.span>
               </a>

@@ -1,6 +1,7 @@
 import gsap from 'gsap'
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { heroReady, whenRevealed } from '../splash'
 import { sampleImage } from './sampleImage'
 
 const FOV = 35
@@ -160,6 +161,7 @@ export default function ParticleField({ shapes, active, stageRef }) {
     try {
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false })
     } catch {
+      heroReady()
       setFailed(true)
       return
     }
@@ -264,7 +266,9 @@ export default function ParticleField({ shapes, active, stageRef }) {
           uniforms.uProgress.value = 0
           tween = gsap.to(uniforms.uProgress, { value: 1, duration: 2.6, ease: 'none' })
         }
-        if (motion) morph()
+        // The first picture assembles once the preloader is out of the way.
+        const cancelIntro = motion ? whenRevealed(morph) : () => {}
+        heroReady()
         apiRef.current = {
           show(next) {
             if (next === uniforms.uTo.value) return
@@ -286,6 +290,7 @@ export default function ParticleField({ shapes, active, stageRef }) {
         visibility.observe(host)
 
         cleanup = () => {
+          cancelIntro()
           tween?.kill()
           observer.disconnect()
           visibility.disconnect()
@@ -303,6 +308,7 @@ export default function ParticleField({ shapes, active, stageRef }) {
       })
       .catch((error) => {
         console.error(error)
+        heroReady()
         if (!disposed) setFailed(true)
       })
 

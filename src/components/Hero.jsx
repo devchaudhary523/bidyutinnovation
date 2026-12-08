@@ -1,7 +1,7 @@
 import { MotionConfig, motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import { blurIn } from '../blurIn'
 import { SITE } from '../links'
+import { useIntro, useRevealed } from '../splash'
 import Aurora from './Aurora'
 import Constellation from './Constellation'
 import ParticleField from './ParticleField'
@@ -53,15 +53,17 @@ function Chevron({ direction, onClick, className }) {
 
 export default function Hero() {
   const stageRef = useRef(null)
+  const intro = useIntro()
+  const revealed = useRevealed()
   const [active, setActive] = useState(0)
   const step = (by) => setActive((i) => (i + by + SHAPES.length) % SHAPES.length)
 
   // Move to the next picture automatically; choosing one restarts the clock.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!revealed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setTimeout(() => setActive((i) => (i + 1) % SHAPES.length), HOLD_MS)
     return () => clearTimeout(id)
-  }, [active])
+  }, [active, revealed])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -77,7 +79,7 @@ export default function Hero() {
           {'Let’s Shape the Future Together'.split(' ').map((word, i) => (
             <span key={word}>
               {i > 0 && ' '}
-              <motion.span {...blurIn} custom={0.3 + i * 0.14} className="inline-block">
+              <motion.span {...intro} custom={0.3 + i * 0.14} className="inline-block">
                 {word}
               </motion.span>
             </span>
@@ -89,7 +91,7 @@ export default function Hero() {
         >
           {CTAS.map((cta, i) => (
             <motion.a
-              {...blurIn}
+              {...intro}
               custom={1.1 + i * 0.15}
               key={cta.href}
               href={cta.href}
@@ -121,7 +123,7 @@ export default function Hero() {
               <ul key={String(copy)} aria-hidden={copy || undefined} className="flex">
                 {STATS.map((stat, i) => (
                   <li key={stat.value} className="w-[max(18rem,25vw)] border-r border-white/15 px-4 py-5 text-center">
-                    <motion.div {...blurIn} custom={1.4 + i * 0.15}>
+                    <motion.div {...intro} custom={1.4 + i * 0.15}>
                       <p className="text-2xl font-medium tracking-tight sm:text-3xl">{stat.value}</p>
                       <p className="mt-1 text-xs text-cream/55">{stat.label}</p>
                     </motion.div>
