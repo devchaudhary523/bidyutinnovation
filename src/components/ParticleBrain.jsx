@@ -181,7 +181,10 @@ export default function ParticleBrain() {
     sizes.observe(host)
 
     let last = 0
+    // The next section slides over this one; no need to draw once it has.
+    const cover = host.closest('section').nextElementSibling
     const tick = (now) => {
+      if (cover && cover.getBoundingClientRect().top <= 0) return
       const delta = Math.min((now - last) / 1000, 0.05)
       last = now
       uniforms.uTime.value += delta

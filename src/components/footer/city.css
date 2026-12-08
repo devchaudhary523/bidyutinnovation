@@ -1,0 +1,463 @@
+/* Animated smart city below the footer links (artwork in city.svg).
+   Motion is CSS only; every class starts with "bi-". */
+
+/* --------------------------------------------------------------------------
+   Layer 1 — city
+   -------------------------------------------------------------------------- */
+
+.bi-city {
+  --bi-px: 0;
+  --bi-py: 0;
+  position: relative;
+  height: clamp(300px, 31vw, 460px);
+  overflow: hidden;
+  background: #04030e;
+  contain: layout paint;
+  isolation: isolate;
+}
+.bi-city-stage,
+.bi-city-svg,
+.bi-city-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.bi-city-placeholder {
+  background:
+    radial-gradient(120% 60% at 50% 100%, rgba(66, 57, 255, 0.35), transparent 60%),
+    linear-gradient(#04030e, #171455);
+}
+.bi-city-fade {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 56px;
+  background: linear-gradient(var(--color-night), transparent);
+  pointer-events: none;
+}
+
+.bi-city-headline {
+  position: absolute;
+  inset: clamp(14px, 2.2vw, 30px) 16px auto 16px;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+}
+.bi-city-headline p {
+  margin: 0;
+  font-size: clamp(19px, 2.1vw, 30px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(4, 3, 14, 0.95), 0 0 2px rgba(4, 3, 14, 0.9);
+}
+.bi-grad {
+  background: linear-gradient(90deg, var(--color-brand-light), #c4b5fd);
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+/* SVG text */
+.bi-roof-sign text { font-family: var(--font-display); font-weight: 600; }
+.bi-roof-ticker { animation: bi-roof-ticker 9s linear infinite; }
+@keyframes bi-roof-ticker { to { transform: translateX(-270px); } }
+.bi-sign { font: 600 7px/1 var(--font-sans); letter-spacing: 0.12em; fill: #bcb9ff; }
+.bi-sign-lab { fill: #d3c6ff; }
+
+/* ---------- parallax depth (pointer driven, desktop only) ---------- */
+.bi-par-1, .bi-par-2, .bi-par-3, .bi-par-4 { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.bi-par-1 { transform: translate(calc(var(--bi-px) * -3px), calc(var(--bi-py) * -1px)); }
+.bi-par-2 { transform: translate(calc(var(--bi-px) * -6px), calc(var(--bi-py) * -2px)); }
+.bi-par-3 { transform: translate(calc(var(--bi-px) * -9px), calc(var(--bi-py) * -2.5px)); }
+.bi-par-4 { transform: translate(calc(var(--bi-px) * -13px), calc(var(--bi-py) * -3px)); }
+
+/* rotation pivots: local origin of each limb group */
+.bi-h-thigh, .bi-h-knee, .bi-h-arm, .bi-h-elbow, .bi-h-head,
+.bi-q-upper, .bi-q-lower,
+.bi-arm-shoulder, .bi-arm-elbow, .bi-wheel, .bi-radar,
+.bi-wave, .bi-point, .bi-mini-arm {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.bi-rotor, .bi-node, .bi-steam, .bi-bar, .bi-flag, .bi-core {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bi-bar { transform-origin: center bottom; }
+
+/* ---------- sky ---------- */
+.bi-twinkle { animation: bi-twinkle 4s ease-in-out infinite; }
+.bi-twinkle:nth-child(2n) { animation-duration: 6.5s; animation-delay: -2s; }
+@keyframes bi-twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.9; } }
+
+.bi-clouds-a { animation: bi-cloud 220s linear infinite; }
+.bi-clouds-b { animation: bi-cloud 130s linear infinite; }
+@keyframes bi-cloud { from { transform: translateX(0); } to { transform: translateX(-1600px); } }
+
+.bi-beacon { animation: bi-blink 2.2s ease-in-out infinite; }
+.bi-beacon-b { animation-delay: -1.1s; }
+@keyframes bi-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+/* ---------- buildings ---------- */
+.bi-fl-0 { animation: bi-flicker 7s linear infinite; }
+.bi-fl-1 { animation: bi-flicker 11s linear infinite -3s; }
+.bi-fl-2 { animation: bi-flicker 13s linear infinite -8s; }
+@keyframes bi-flicker {
+  0%, 44%, 56%, 100% { opacity: 0.9; }
+  47%, 53% { opacity: 0.08; }
+}
+
+
+.bi-steam { animation: bi-steam 4.5s ease-out infinite; opacity: 0; }
+.bi-steam-2 { animation-delay: -2.2s; }
+@keyframes bi-steam {
+  0% { transform: translateY(0) scale(0.6); opacity: 0.22; }
+  100% { transform: translateY(-18px) scale(2); opacity: 0; }
+}
+
+.bi-led { animation: bi-blink 1.6s steps(2, jump-none) infinite; }
+.bi-led-1 { animation-duration: 1.1s; }
+.bi-led-2 { animation-duration: 2.3s; animation-delay: -0.4s; }
+.bi-led-3 { animation-duration: 0.9s; }
+
+.bi-belt { animation: bi-belt 0.5s linear infinite; }
+@keyframes bi-belt { to { stroke-dashoffset: -8; } }
+
+.bi-graph { stroke-dasharray: 30; animation: bi-graph 3s ease-in-out infinite; }
+@keyframes bi-graph { 0% { stroke-dashoffset: 30; } 60%, 100% { stroke-dashoffset: 0; } }
+
+.bi-spark { animation: bi-spark 0.9s steps(1, end) infinite; }
+.bi-spark-2 { animation-duration: 0.6s; animation-delay: -0.2s; }
+.bi-spark-3 { animation-duration: 0.75s; animation-delay: -0.5s; }
+@keyframes bi-spark { 0%, 40% { opacity: 1; } 41%, 70% { opacity: 0.1; } 71%, 100% { opacity: 0.8; } }
+
+/* industrial robot arm — 6 s pick & place cycle */
+.bi-arm-shoulder { animation: bi-shoulder 6s ease-in-out infinite; }
+.bi-arm-elbow { animation: bi-elbow 6s ease-in-out infinite; }
+@keyframes bi-shoulder {
+  0%, 12% { transform: rotate(-60deg); }
+  25% { transform: rotate(-30deg); }
+  45% { transform: rotate(45deg); }
+  55%, 65% { transform: rotate(60deg); }
+  80% { transform: rotate(0deg); }
+  100% { transform: rotate(-60deg); }
+}
+@keyframes bi-elbow {
+  0%, 12% { transform: rotate(150deg); }
+  25% { transform: rotate(100deg); }
+  45% { transform: rotate(35deg); }
+  55%, 65% { transform: rotate(30deg); }
+  80% { transform: rotate(70deg); }
+  100% { transform: rotate(150deg); }
+}
+.bi-box-held { opacity: 0; animation: bi-held 6s linear infinite; }
+@keyframes bi-held { 0%, 9% { opacity: 0; } 10%, 60% { opacity: 1; } 61%, 100% { opacity: 0; } }
+.bi-box-in { animation: bi-box-in 6s linear infinite; }
+@keyframes bi-box-in {
+  0%, 9% { transform: translateX(0); opacity: 1; }
+  10% { transform: translateX(0); opacity: 0; }
+  11% { transform: translateX(-60px); opacity: 0; }
+  20% { transform: translateX(-54px); opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.bi-box-out { opacity: 0; animation: bi-box-out 6s linear infinite; }
+@keyframes bi-box-out {
+  0%, 60% { transform: translateX(0); opacity: 0; }
+  61% { transform: translateX(0); opacity: 1; }
+  92% { transform: translateX(60px); opacity: 1; }
+  96%, 100% { transform: translateX(64px); opacity: 0; }
+}
+
+/* lab + R&D */
+.bi-bar { animation: bi-bar 1.8s ease-in-out infinite alternate; }
+.bi-bar-1 { animation-duration: 1.3s; }
+.bi-bar-2 { animation-duration: 2.2s; animation-delay: -0.7s; }
+.bi-bar-3 { animation-duration: 1.6s; animation-delay: -1.1s; }
+@keyframes bi-bar { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+
+.bi-strip { animation: bi-strip 2.6s linear infinite; }
+.bi-strip-1 { animation-duration: 3.4s; }
+@keyframes bi-strip { to { stroke-dashoffset: 40; } }
+
+.bi-radar { animation: bi-radar 6s ease-in-out infinite; }
+@keyframes bi-radar { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(28deg); } }
+
+/* AI network */
+.bi-link {
+  fill: none;
+  stroke: #5047ff;
+  stroke-opacity: 0.35;
+  stroke-width: 0.8;
+  stroke-dasharray: 3 7;
+  animation: bi-link 2.4s linear infinite;
+}
+.bi-link-1 { stroke: #b49bff; animation-duration: 3.2s; }
+.bi-link-2 { animation-duration: 2s; }
+@keyframes bi-link { to { stroke-dashoffset: -20; } }
+.bi-node { animation: bi-node 3s ease-out infinite; }
+.bi-node-1 { animation-delay: -1s; }
+.bi-node-2 { animation-delay: -2s; }
+@keyframes bi-node { 0% { transform: scale(0.6); opacity: 0.45; } 100% { transform: scale(2.6); opacity: 0; } }
+
+.bi-particle { animation: bi-particle 12s linear infinite; opacity: 0; }
+@keyframes bi-particle {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-60px); opacity: 0; }
+}
+
+/* ---------- drones ---------- */
+.bi-drone-1 { animation: bi-drone-1 34s linear infinite; }
+.bi-drone-2 { animation: bi-drone-2 46s linear infinite -18s; }
+.bi-drone-3 { animation: bi-drone-3 18s ease-in-out infinite; }
+.bi-drone-4 { animation: bi-drone-4 24s ease-in-out infinite -4s; }
+@keyframes bi-drone-1 {
+  0% { transform: translate(-60px, 110px); }
+  20% { transform: translate(300px, 80px); }
+  40% { transform: translate(620px, 132px); }
+  60% { transform: translate(980px, 95px); }
+  80% { transform: translate(1300px, 122px); }
+  100% { transform: translate(1680px, 90px); }
+}
+@keyframes bi-drone-2 {
+  0% { transform: translate(1680px, 60px); }
+  30% { transform: translate(1150px, 86px); }
+  55% { transform: translate(760px, 56px); }
+  80% { transform: translate(380px, 78px); }
+  100% { transform: translate(-80px, 62px); }
+}
+@keyframes bi-drone-3 {
+  0%, 100% { transform: translate(1150px, 140px); }
+  25% { transform: translate(1215px, 98px); }
+  50% { transform: translate(1290px, 138px); }
+  75% { transform: translate(1215px, 160px); }
+}
+@keyframes bi-drone-4 {
+  0%, 100% { transform: translate(700px, 150px); }
+  40%, 50% { transform: translate(960px, 172px); }
+  90% { transform: translate(700px, 150px); }
+}
+.bi-drone-bob { animation: bi-bob 1.8s ease-in-out infinite; }
+@keyframes bi-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+.bi-rotor { animation: bi-rotor 0.12s linear infinite; }
+.bi-rotor-b { animation-delay: -0.06s; }
+@keyframes bi-rotor { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.25); } }
+.bi-nav { animation: bi-blink 0.9s ease-in-out infinite; }
+
+/* ---------- street ---------- */
+.bi-lamp-glow { animation: bi-lamp 5s ease-in-out infinite; }
+@keyframes bi-lamp { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+.bi-guide { animation: bi-guide 1.2s linear infinite; }
+@keyframes bi-guide { to { stroke-dashoffset: -12; } }
+
+.bi-sig-r { animation: bi-sig-r 12s linear infinite; }
+.bi-sig-g { animation: bi-sig-g 12s linear infinite; }
+.bi-sig-a { animation: bi-sig-a 12s linear infinite; }
+@keyframes bi-sig-r { 0%, 44% { opacity: 1; } 45%, 100% { opacity: 0; } }
+@keyframes bi-sig-g { 0%, 45% { opacity: 0; } 46%, 86% { opacity: 1; } 87%, 100% { opacity: 0; } }
+@keyframes bi-sig-a { 0%, 86% { opacity: 0; } 87%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+/* vehicles — one direction per lane, equal speed per lane so cars never overlap */
+.bi-car-near { animation: bi-drive-r 18s linear infinite; }
+.bi-car-near-2 { animation-delay: -6s; }
+.bi-car-near-3 { animation-delay: -12s; }
+.bi-car-far { animation: bi-drive-l 22s linear infinite; }
+.bi-car-far-2 { animation-delay: -11s; }
+@keyframes bi-drive-r { from { transform: translateX(-160px); } to { transform: translateX(1720px); } }
+@keyframes bi-drive-l { from { transform: translateX(1780px); } to { transform: translateX(-180px); } }
+.bi-lidar { animation: bi-blink 0.5s linear infinite; }
+
+/* delivery robot */
+.bi-delivery { animation: bi-deliver 46s linear infinite -14s; }
+@keyframes bi-deliver { from { transform: translateX(-60px); } to { transform: translateX(1680px); } }
+.bi-wheel { animation: bi-spin 0.7s linear infinite; }
+@keyframes bi-spin { to { transform: rotate(360deg); } }
+.bi-flag { animation: bi-flag 0.8s ease-in-out infinite alternate; }
+@keyframes bi-flag { from { transform: scaleX(1); } to { transform: scaleX(0.7); } }
+
+/* education scene */
+.bi-rover { animation: bi-rover 6s ease-in-out infinite alternate; }
+.bi-rover-b { animation-duration: 4.4s; animation-delay: -2s; }
+@keyframes bi-rover { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+.bi-wave { animation: bi-wave 0.9s ease-in-out infinite alternate; }
+@keyframes bi-wave { from { transform: rotate(-25deg); } to { transform: rotate(25deg); } }
+.bi-point { animation: bi-point 3s ease-in-out infinite; }
+@keyframes bi-point { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-30deg); } }
+.bi-mini-arm { animation: bi-mini 3s ease-in-out infinite; }
+@keyframes bi-mini { 0%, 100% { transform: rotate(-35deg); } 50% { transform: rotate(35deg); } }
+.bi-tablet-glow { animation: bi-lamp 2.4s ease-in-out infinite; }
+.bi-visor { animation: bi-visor 2.6s ease-in-out infinite; }
+@keyframes bi-visor { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+.bi-core { animation: bi-core 1.6s ease-in-out infinite; }
+@keyframes bi-core { 0%, 100% { transform: scale(0.8); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+
+/* ---------- humanoid: walk cycle 1.2 s, crosses in 38 s ---------- */
+.bi-walker { animation: bi-walk-path 38s linear infinite -9s; }
+@keyframes bi-walk-path { from { transform: translateX(-120px); } to { transform: translateX(1720px); } }
+
+.bi-h-bob { animation: bi-h-bob 0.6s ease-in-out infinite; }
+@keyframes bi-h-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+
+.bi-h-thigh { animation: bi-h-thigh 1.2s ease-in-out infinite; }
+@keyframes bi-h-thigh { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(22deg); } }
+
+.bi-h-knee { animation: bi-h-knee 1.2s linear infinite; }
+@keyframes bi-h-knee {
+  0% { transform: rotate(4deg); }
+  30% { transform: rotate(7deg); }
+  50% { transform: rotate(14deg); }
+  66% { transform: rotate(44deg); }
+  84% { transform: rotate(16deg); }
+  100% { transform: rotate(4deg); }
+}
+.bi-h-arm { animation: bi-h-arm 1.2s ease-in-out infinite; }
+@keyframes bi-h-arm { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+.bi-h-elbow { animation: bi-h-elbow 1.2s ease-in-out infinite; }
+@keyframes bi-h-elbow { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-30deg); } }
+.bi-h-far { animation-delay: -0.6s; }
+
+.bi-h-head { animation: bi-h-head 4s ease-in-out infinite; }
+@keyframes bi-h-head { 0%, 100% { transform: rotate(-3deg); } 35% { transform: rotate(4deg); } 60% { transform: rotate(0deg); } }
+
+/* ---------- quadruped: trot cycle 0.34 s, crosses in 21 s ---------- */
+.bi-runner { animation: bi-run-path 21s linear infinite -4s; }
+@keyframes bi-run-path { from { transform: translateX(1740px); } to { transform: translateX(-140px); } }
+.bi-q-bob { animation: bi-q-bob 0.17s ease-in-out infinite; }
+@keyframes bi-q-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-1.4px) rotate(-0.6deg); } }
+.bi-q-upper { animation: bi-q-upper 0.34s ease-in-out infinite; }
+@keyframes bi-q-upper { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(24deg); } }
+.bi-q-lower { animation: bi-q-lower 0.34s linear infinite; }
+@keyframes bi-q-lower {
+  0% { transform: rotate(-34deg); }
+  50% { transform: rotate(-20deg); }
+  72% { transform: rotate(-62deg); }
+  100% { transform: rotate(-34deg); }
+}
+.bi-q-b { animation-delay: -0.17s; }
+
+/* Video on the tall building. This layer sits exactly over the artwork (same
+   shape, same anchoring), so the screen is placed in the artwork's own units. */
+.bi-city { container-type: size; }
+.bi-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100cqw, 100cqh * 1600 / 424);
+  aspect-ratio: 1600 / 424;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.bi-screen {
+  position: absolute;
+  left: calc(340 / 1600 * 100%);
+  top: calc((108.5 + 4) / 424 * 100%);
+  width: calc(100 / 1600 * 100%);
+  height: calc(61 / 424 * 100%);
+  object-fit: cover;
+}
+
+/* The whole footer fits one screen: the city takes the height the links leave */
+@media (min-width: 80rem) and (min-height: 40rem) {
+  .bi-city { flex: 1; height: auto; min-height: 0; }
+
+  /* Scale the artwork to the height, so no building is cut off. The skyline
+     and street in city.svg carry on past its sides to fill the width. */
+  .bi-city-svg {
+    right: auto;
+    left: 50%;
+    width: auto;
+    aspect-ratio: 1600 / 424;
+    overflow: visible;
+    transform: translateX(-50%);
+  }
+  .bi-city-fade { height: 20px; }
+  .bi-overlay { width: calc(100cqh * 1600 / 424); }
+
+  /* travellers enter and leave beyond the wider view */
+  @keyframes bi-drive-r { from { transform: translateX(-760px); } to { transform: translateX(2320px); } }
+  @keyframes bi-drive-l { from { transform: translateX(2360px); } to { transform: translateX(-760px); } }
+  @keyframes bi-walk-path { from { transform: translateX(-640px); } to { transform: translateX(2240px); } }
+  @keyframes bi-run-path { from { transform: translateX(2260px); } to { transform: translateX(-660px); } }
+  @keyframes bi-deliver { from { transform: translateX(-620px); } to { transform: translateX(2220px); } }
+  @keyframes bi-drone-1 {
+    0% { transform: translate(-640px, 110px); }
+    25% { transform: translate(300px, 80px); }
+    50% { transform: translate(820px, 130px); }
+    75% { transform: translate(1300px, 122px); }
+    100% { transform: translate(2240px, 90px); }
+  }
+  @keyframes bi-drone-2 {
+    0% { transform: translate(2240px, 60px); }
+    35% { transform: translate(1150px, 86px); }
+    65% { transform: translate(480px, 60px); }
+    100% { transform: translate(-640px, 62px); }
+  }
+}
+@media (min-width: 80rem) and (min-height: 40rem) and (max-height: 52rem) {
+  .bi-city-headline { top: 10px; }
+  .bi-city-headline p { font-size: clamp(19px, 1.6vw, 24px); }
+}
+
+/* pause everything while the footer is off-screen */
+.bi-city.bi-paused * { animation-play-state: paused !important; }
+
+/* --------------------------------------------------------------------------
+   Tablet
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .bi-particle { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile — fewer elements, shorter paths centred on the visible slice
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .bi-city { height: 300px; }
+  .bi-desk { display: none; }
+
+  .bi-walker { animation-name: bi-walk-sm; animation-duration: 17s; animation-delay: -4s; }
+  .bi-runner { animation-name: bi-run-sm; animation-duration: 9s; animation-delay: -2s; }
+  .bi-delivery { animation-name: bi-deliver-sm; animation-duration: 20s; animation-delay: -6s; }
+  .bi-car-near { animation-name: bi-drive-r-sm; animation-duration: 9s; }
+  .bi-car-near-2 { animation-delay: -4.5s; }
+  .bi-car-far { animation-name: bi-drive-l-sm; animation-duration: 11s; }
+  .bi-drone-1 { animation-name: bi-drone-1-sm; animation-duration: 15s; }
+}
+@keyframes bi-walk-sm { from { transform: translateX(430px); } to { transform: translateX(1180px); } }
+@keyframes bi-run-sm { from { transform: translateX(1200px); } to { transform: translateX(400px); } }
+@keyframes bi-deliver-sm { from { transform: translateX(460px); } to { transform: translateX(1150px); } }
+@keyframes bi-drive-r-sm { from { transform: translateX(380px); } to { transform: translateX(1220px); } }
+@keyframes bi-drive-l-sm { from { transform: translateX(1260px); } to { transform: translateX(360px); } }
+@keyframes bi-drone-1-sm {
+  0% { transform: translate(460px, 120px); }
+  50% { transform: translate(800px, 96px); }
+  100% { transform: translate(1150px, 125px); }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — freeze, keep every robot visible in a natural pose
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .bi-city * { animation: none !important; }
+  .bi-city .bi-mover { transform: var(--bi-rest) !important; }
+  .bi-par-1, .bi-par-2, .bi-par-3, .bi-par-4 { transform: none !important; transition: none !important; }
+}
+
+/* traffic signal resting state (red) when animations are off */
+.bi-sig-a, .bi-sig-g { opacity: 0; }
+
+/* ---------- STEM academy: kids' building-kit training ---------- */
+.bi-gear, .bi-kitcar, .bi-crane, .bi-crane-load { transform-box: view-box; transform-origin: 0 0; }
+.bi-gear-a { animation: bi-spin 3s linear infinite; }
+.bi-gear-b { animation: bi-spin-rev 4.5s linear infinite; }
+.bi-gear-c { animation: bi-spin 2.25s linear infinite; }
+@keyframes bi-spin-rev { to { transform: rotate(-360deg); } }
+.bi-kitcar { animation: bi-kitcar 3.2s ease-in-out infinite alternate; }
+@keyframes bi-kitcar { from { transform: translateX(0); } to { transform: translateX(30px); } }
+.bi-crane { animation: bi-crane 5s ease-in-out infinite; }
+@keyframes bi-crane { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(8deg); } }
+.bi-crane-load { animation: bi-crane-load 5s ease-in-out infinite; }
+@keyframes bi-crane-load { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(1px); } }

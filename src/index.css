@@ -14,6 +14,7 @@
   --color-brand-dark: #4338ca;
   --color-brand-light: #818cf8;
   --color-cream: #f4f1ee;
+  --color-night: #120d33; /* dark shade of the logo indigo */
 
   --font-sans: "Geist Variable", system-ui, sans-serif;
   --font-display: "Clash Display", "Geist Variable", sans-serif;
@@ -25,6 +26,9 @@ body {
 
 /* Screens big enough for the sideways scroll (see SideScroll.jsx) */
 @custom-variant pinned (@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference));
+
+/* Screens big enough to show the whole footer at once (see footer/city.css) */
+@custom-variant onescreen (@media (min-width: 80rem) and (min-height: 40rem));
 
 /* Logo-coloured light that wanders around the hero.
    Each blob is centred on a point given as a share of the hero's size. */
@@ -88,32 +92,23 @@ body {
   66% { transform: translate(15cqw, 60cqh) scale(0.8); }
 }
 
-/* Two slanted bands of light behind the brain */
-.beam {
-  position: absolute;
-  width: 90%;
-  height: 38%;
-  border-radius: 50%;
-  pointer-events: none;
-  rotate: -14deg;
-  animation: beam 14s ease-in-out infinite alternate;
+/* Faint grid behind the map, fading out at the edges */
+.map-grid {
+  background-image:
+    linear-gradient(rgb(79 70 229 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(79 70 229 / 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
 }
 
-.beam-top {
-  top: -16%;
-  left: -34%;
-  background: radial-gradient(closest-side, rgb(79 70 229 / 0.85), rgb(79 70 229 / 0));
+/* The two hands drift up and down */
+.hand {
+  animation: hand-float 1.8s ease-in-out infinite alternate;
 }
 
-.beam-bottom {
-  right: -30%;
-  bottom: -18%;
-  background: radial-gradient(closest-side, rgb(165 160 252 / 0.65), rgb(99 76 240 / 0));
-  animation-delay: -7s;
-}
-
-@keyframes beam {
-  to { transform: translate(8%, 6%) scale(1.12); opacity: 0.7; }
+@keyframes hand-float {
+  from { transform: translateY(var(--float)); }
+  to { transform: translateY(calc(var(--float) * -1)); }
 }
 
 /* Cut-corner video frame with a thin outline around it */
@@ -160,7 +155,7 @@ body {
   .aurora span:nth-child(2) { animation: none; transform: translate(98cqw, 95cqh); }
   .aurora span:nth-child(3) { animation: none; transform: translate(20cqw, 0cqh); }
 
-  .beam { animation: none; }
+  .hand { animation: none; }
 
   /* No scrolling: let people swipe through the figures instead */
   .marquee { overflow-x: auto; }

@@ -31,3 +31,56 @@ export const LINKS = [
   { label: 'Gallery', href: `${SITE}/gallery` },
   { label: 'About', href: `${SITE}/about` },
 ]
+
+// Footer links, matching the footer on the reference website.
+const EMAIL = 'Info@bidyutrobotics.com'
+
+export const FOOTER_COLUMNS = [
+  {
+    title: 'Education Solutions',
+    links: [
+      { label: 'Robotics & AI Labs', href: `${SITE}/schools/robotics-lab` },
+      { label: 'Composite & Skill Labs', href: `${SITE}/schools/programs#composite-skill-labs` },
+      { label: 'STREAM Curriculum & Books', href: `${SITE}/schools/curriculum` },
+      { label: 'Teacher Training', href: `${SITE}/schools/teacher-training` },
+      { label: 'Digital Learning (LMS)', href: `${SITE}/lms` },
+      { label: 'Competitions & Innovation', href: `${SITE}/schools#projects` },
+      { label: 'Blog', href: `${SITE}/schools/blog` },
+    ],
+  },
+  {
+    title: 'Robotic Automation',
+    links: [
+      { label: 'Humanoid Robots', href: `${SITE}/robotics/humanoids` },
+      { label: 'Quadruped Robots', href: `${SITE}/robotics/quadrupeds` },
+      { label: 'Robotic Arms & Cobots', href: `${SITE}/robotics/cobots` },
+      { label: 'Research & Development', href: `${SITE}/robotics/research` },
+      { label: 'Industrial Automation', href: `${SITE}/robotics/solutions` },
+      { label: 'Blog', href: `${SITE}/robotics/blog` },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Us', href: `${SITE}/about` },
+      { label: 'Our Projects', href: `${SITE}/schools#projects` },
+      { label: 'Gallery', href: `${SITE}/gallery` },
+      { label: 'Careers', href: `mailto:${EMAIL}?subject=Careers` },
+      { label: 'Contact Us', href: `${SITE}/contact` },
+    ],
+  },
+]
+
+export const CONTACT_EMAIL = EMAIL
+
+export const LEGAL_LINKS = [
+  { label: 'Privacy Policy', href: `${SITE}/privacy-policy` },
+  { label: 'Terms of Service', href: `${SITE}/terms-of-service` },
+  { label: 'Refund Policy', href: `${SITE}/refund-policy` },
+]
+
+export const SOCIAL_LINKS = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/bidyutinnovation/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/bidyutinnovation' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@BidyutRobotics' },
+]

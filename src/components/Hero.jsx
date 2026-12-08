@@ -64,7 +64,7 @@ export default function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative flex min-h-svh flex-col overflow-hidden bg-black text-cream">
+      <section className="relative flex min-h-svh flex-col overflow-hidden bg-night text-cream">
         {/* Drifting light, behind the particles */}
         <Aurora />
         <ParticleField shapes={SHAPES} active={active} stageRef={stageRef} />
@@ -113,7 +113,7 @@ export default function Hero() {
 
         {/* Moving figures, overlapping the foot of the picture. The list is repeated
             once so the loop has no seam. */}
-        <div className="marquee relative z-10 -mt-8 overflow-hidden border-y border-white/15 bg-black/40 backdrop-blur-sm md:-mt-16">
+        <div className="marquee relative z-10 -mt-8 overflow-hidden border-y border-white/15 bg-night/40 backdrop-blur-sm md:-mt-16">
           <div className="marquee-track flex w-max">
             {[false, true].map((copy) => (
               <ul key={String(copy)} aria-hidden={copy || undefined} className="flex">

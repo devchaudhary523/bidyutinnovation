@@ -2,6 +2,7 @@ import { MotionConfig, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { blurInView } from '../blurIn'
 import { SITE } from '../links'
+import Aurora from './Aurora'
 import ParticleBrain from './ParticleBrain'
 
 // `place` positions the label; `line` is where its dashed line starts and ends,
@@ -24,12 +25,11 @@ export default function AiBrain() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="ai" className="relative flex min-h-svh items-center overflow-hidden bg-black px-5 py-24 text-cream sm:px-10 lg:px-20">
-        <span aria-hidden="true" className="beam beam-top" />
-        <span aria-hidden="true" className="beam beam-bottom" />
+      <section id="ai" className="relative flex min-h-svh items-center overflow-hidden bg-night px-5 py-24 text-cream sm:px-10 lg:px-20 pinned:sticky pinned:top-0 pinned:h-svh pinned:pt-20 pinned:pb-0">
+        <Aurora />
 
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
-          <motion.div {...blurInView} className="relative mx-auto aspect-square w-full max-w-[40rem] sm:aspect-[6/5]">
+          <motion.div {...blurInView} className="relative mx-auto aspect-square w-full max-w-[40rem] sm:aspect-[6/5] pinned:max-w-[min(40rem,(100svh-8rem)*1.2)]">
             <div aria-hidden="true" className="absolute inset-[4%] rounded-full bg-[radial-gradient(closest-side,rgb(129_120_248/0.6),rgb(79_70_229/0.25)_60%,transparent)]" />
             <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
               {SKILLS.map((skill, i) => {
@@ -55,7 +55,7 @@ export default function AiBrain() {
                 <li
                   key={skill.name}
                   className={`absolute flex items-center gap-2.5 rounded-[4px] border px-4 py-2 text-sm font-medium transition-colors duration-500 ${skill.place} ${
-                    i === active ? 'border-brand-light bg-brand/30 text-white' : 'border-white/15 bg-black/40 text-cream/60'
+                    i === active ? 'border-brand-light bg-brand/30 text-white' : 'border-white/15 bg-night/60 text-cream/60'
                   }`}
                 >
                   <span aria-hidden="true" className={`size-2 rounded-full ${i === active ? 'bg-brand-light' : 'bg-brand-light/40'}`} />
