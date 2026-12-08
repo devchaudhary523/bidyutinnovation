@@ -37,7 +37,7 @@ export default function VideoReel({ clips, index, onChange }) {
   }, [visible, index])
 
   return (
-    <div ref={frameRef} className="relative aspect-video w-full lg:aspect-auto lg:min-h-80 lg:flex-1">
+    <div ref={frameRef} className="relative aspect-video w-full lg:aspect-auto lg:min-h-80 lg:flex-1 pinned:min-h-0">
       <span aria-hidden="true" className="chamfer-line" />
       <div className="chamfer absolute inset-0 overflow-hidden bg-[#0b0a14]">
         <video

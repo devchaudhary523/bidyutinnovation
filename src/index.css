@@ -23,6 +23,9 @@ body {
   background: #000;
 }
 
+/* Screens big enough for the sideways scroll (see SideScroll.jsx) */
+@custom-variant pinned (@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference));
+
 /* Logo-coloured light that wanders around the hero.
    Each blob is centred on a point given as a share of the hero's size. */
 .aurora {
@@ -85,6 +88,34 @@ body {
   66% { transform: translate(15cqw, 60cqh) scale(0.8); }
 }
 
+/* Two slanted bands of light behind the brain */
+.beam {
+  position: absolute;
+  width: 90%;
+  height: 38%;
+  border-radius: 50%;
+  pointer-events: none;
+  rotate: -14deg;
+  animation: beam 14s ease-in-out infinite alternate;
+}
+
+.beam-top {
+  top: -16%;
+  left: -34%;
+  background: radial-gradient(closest-side, rgb(79 70 229 / 0.85), rgb(79 70 229 / 0));
+}
+
+.beam-bottom {
+  right: -30%;
+  bottom: -18%;
+  background: radial-gradient(closest-side, rgb(165 160 252 / 0.65), rgb(99 76 240 / 0));
+  animation-delay: -7s;
+}
+
+@keyframes beam {
+  to { transform: translate(8%, 6%) scale(1.12); opacity: 0.7; }
+}
+
 /* Cut-corner video frame with a thin outline around it */
 .chamfer {
   clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px);
@@ -128,6 +159,8 @@ body {
   .aurora span:nth-child(1) { animation: none; transform: translate(2cqw, 8cqh); }
   .aurora span:nth-child(2) { animation: none; transform: translate(98cqw, 95cqh); }
   .aurora span:nth-child(3) { animation: none; transform: translate(20cqw, 0cqh); }
+
+  .beam { animation: none; }
 
   /* No scrolling: let people swipe through the figures instead */
   .marquee { overflow-x: auto; }

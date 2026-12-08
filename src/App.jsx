@@ -1,7 +1,9 @@
+import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import Robotics from './components/Robotics'
+import SideScroll from './components/SideScroll'
 
 function App() {
   return (
@@ -9,8 +11,11 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <Robotics />
-        <Education />
+        <SideScroll>
+          <Robotics />
+          <Education />
+        </SideScroll>
+        <AiBrain />
       </main>
     </>
   )
