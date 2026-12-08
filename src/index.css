@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@theme {
+  /* Colours from the Bidyut logo */
+  --color-brand: #4f46e5;
+  --color-brand-dark: #4338ca;
+  --color-brand-light: #818cf8;
+  --color-cream: #f4f1ee;
+
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-display: "Clash Display", "Geist Variable", sans-serif;
+}
+
+body {
+  background: #000;
+}
+
+/* Logo-coloured light that wanders around the hero.
+   Each blob is centred on a point given as a share of the hero's size. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.aurora span {
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--tone) / var(--strength)), rgb(var(--tone) / 0));
+  will-change: transform;
+}
+
+.aurora span:nth-child(1) {
+  --size: max(70cqw, 70cqh);
+  --tone: 79 70 229;
+  --strength: 0.65;
+  animation: drift-a 22s ease-in-out infinite;
+}
+
+.aurora span:nth-child(2) {
+  --size: max(60cqw, 60cqh);
+  --tone: 99 76 240;
+  --strength: 0.55;
+  animation: drift-b 27s ease-in-out infinite;
+}
+
+.aurora span:nth-child(3) {
+  --size: max(40cqw, 40cqh);
+  --tone: 150 145 250;
+  --strength: 0.3;
+  animation: drift-c 18s ease-in-out infinite;
+}
+
+@keyframes drift-a {
+  0%, 100% { transform: translate(2cqw, 8cqh); }
+  25% { transform: translate(45cqw, 25cqh) scale(0.85); }
+  50% { transform: translate(95cqw, 15cqh) scale(1.1); }
+  75% { transform: translate(55cqw, 85cqh) scale(0.9); }
+}
+
+@keyframes drift-b {
+  0%, 100% { transform: translate(98cqw, 95cqh); }
+  25% { transform: translate(55cqw, 70cqh) scale(1.15); }
+  50% { transform: translate(5cqw, 85cqh) scale(0.9); }
+  75% { transform: translate(35cqw, 20cqh) scale(1.05); }
+}
+
+@keyframes drift-c {
+  0%, 100% { transform: translate(20cqw, 0cqh); }
+  33% { transform: translate(75cqw, 55cqh) scale(1.25); }
+  66% { transform: translate(15cqw, 60cqh) scale(0.8); }
+}
+
+/* Cut-corner video frame with a thin outline around it */
+.chamfer {
+  clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px);
+}
+
+.chamfer-line {
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  background: rgb(54 75 93 / 0.5);
+  clip-path: polygon(
+    evenodd,
+    36px 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%, 0 36px, 36px 0,
+    36.5px 1px, 1px 36.5px, 1px calc(100% - 1px), calc(100% - 36.5px) calc(100% - 1px),
+    calc(100% - 1px) calc(100% - 36.5px), calc(100% - 1px) 1px, 36.5px 1px
+  );
+}
+
+/* Light along the top of the Contact button */
+.button-glow {
+  background:
+    radial-gradient(22% 45% at 14% 0%, rgb(129 140 248 / 0.9), transparent),
+    radial-gradient(24% 55% at 46% 0%, rgb(79 70 229), transparent),
+    radial-gradient(26% 65% at 86% 0%, rgb(99 76 240), transparent);
+}
+
+/* Scrolling strip of figures; pauses while the pointer is on it */
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span:nth-child(1) { animation: none; transform: translate(2cqw, 8cqh); }
+  .aurora span:nth-child(2) { animation: none; transform: translate(98cqw, 95cqh); }
+  .aurora span:nth-child(3) { animation: none; transform: translate(20cqw, 0cqh); }
+
+  /* No scrolling: let people swipe through the figures instead */
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+  .marquee-track ul[aria-hidden] { display: none; }
+}
