@@ -27,16 +27,17 @@ export default function CityScreen() {
 
   return (
     <div className="bi-overlay bi-par-2" aria-hidden="true">
-      <video
-        ref={ref}
-        // Nothing downloads until the screen has been seen once.
-        src={seen ? CLIPS[index] : undefined}
-        muted
-        playsInline
-        preload="auto"
-        onEnded={() => setIndex((i) => (i + 1) % CLIPS.length)}
-        className="bi-screen"
-      />
+      <div className="bi-screen">
+        <video
+          ref={ref}
+          // Nothing downloads until the screen has been seen once.
+          src={seen ? CLIPS[index] : undefined}
+          muted
+          playsInline
+          preload="auto"
+          onEnded={() => setIndex((i) => (i + 1) % CLIPS.length)}
+        />
+      </div>
     </div>
   )
 }
