@@ -1,11 +1,12 @@
 // Page links, taken from the existing Bidyut website.
 export const SITE = 'https://bidyut-innovation.vercel.app'
 
-// Entries with "children" show a "+" and open a dropdown.
+// Entries with "children" also open a dropdown.
 export const LINKS = [
   { label: 'Home', href: SITE },
   {
     label: 'Education',
+    href: `${SITE}/schools`,
     children: [
       { label: 'Schools overview', href: `${SITE}/schools` },
       { label: 'Curriculum', href: `${SITE}/schools/curriculum` },
@@ -18,6 +19,7 @@ export const LINKS = [
   },
   {
     label: 'Robotics',
+    href: `${SITE}/robotics`,
     children: [
       { label: 'Robotics overview', href: `${SITE}/robotics` },
       { label: 'Humanoids', href: `${SITE}/robotics/humanoids` },

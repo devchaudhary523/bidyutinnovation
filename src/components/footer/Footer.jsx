@@ -37,7 +37,7 @@ function Heading({ number, children }) {
 export default function Footer() {
   return (
     <MotionConfig reducedMotion="user">
-      <footer id="footer" className="bg-night text-white/75 onescreen:flex onescreen:h-svh onescreen:flex-col onescreen:pt-24">
+      <footer id="footer" className="bg-night text-white/75 onescreen:flex onescreen:h-svh onescreen:flex-col onescreen:pt-20">
         <div className="mx-auto w-full max-w-[96rem] px-5 pt-16 pb-6 sm:px-10 lg:px-16 onescreen:pt-3 onescreen:pb-0">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 xl:grid-cols-[1.45fr_1.2fr_1.15fr_0.8fr_1.1fr] xl:gap-10 onescreen:gap-y-0">
             <motion.section {...blurInView} aria-label="About Bidyut Innovation" className="col-span-2 md:col-span-3 xl:col-span-1">

@@ -129,14 +129,6 @@ body {
   );
 }
 
-/* Light along the top of the Contact button */
-.button-glow {
-  background:
-    radial-gradient(22% 45% at 14% 0%, rgb(129 140 248 / 0.9), transparent),
-    radial-gradient(24% 55% at 46% 0%, rgb(79 70 229), transparent),
-    radial-gradient(26% 65% at 86% 0%, rgb(99 76 240), transparent);
-}
-
 /* Scrolling strip of figures; pauses while the pointer is on it */
 .marquee-track {
   animation: marquee 32s linear infinite;

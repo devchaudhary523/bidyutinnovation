@@ -3,9 +3,17 @@ import { useEffect, useRef, useState } from 'react'
 import { blurIn } from '../blurIn'
 import { LINKS, SITE } from '../links'
 
+const caps = 'text-[11px] font-semibold tracking-[0.18em] uppercase'
+const reveal = {
+  initial: { opacity: 0, y: -6, filter: 'blur(8px)' },
+  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+  exit: { opacity: 0, y: -6, filter: 'blur(8px)' },
+  transition: { duration: 0.3 },
+}
+
 function Plus({ open }) {
   return (
-    <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className={`shrink-0 transition-transform duration-300 ${open ? 'rotate-45' : ''}`}>
+    <svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className={`shrink-0 transition-transform duration-300 ${open ? 'rotate-45' : ''}`}>
       <path d="M6 0v12M0 6h12" />
     </svg>
   )
@@ -13,13 +21,27 @@ function Plus({ open }) {
 
 function ContactButton({ className = '' }) {
   return (
-    <a href={`${SITE}/contact`} className={`group relative flex items-center justify-center overflow-hidden rounded-[4px] bg-[#07060d] text-[15px] text-white ${className}`}>
-      {/* Logo-coloured light along the top edge */}
-      <span aria-hidden="true" className="button-glow absolute inset-0 transition-transform duration-500 group-hover:translate-y-3 group-hover:scale-150" />
-      <motion.span {...blurIn} custom={0.7} className="relative">
+    <a href={`${SITE}/contact`} className={`items-center justify-center rounded-[4px] bg-brand px-8 py-3.5 text-white transition-colors hover:bg-brand-dark ${caps} ${className}`}>
+      <motion.span {...blurIn} custom={0.7}>
         Contact
       </motion.span>
     </a>
+  )
+}
+
+// The white bar: tall at both ends for the logo and button, shallow in the
+// middle, joined by two slants. The shadow follows that outline.
+function Shape() {
+  const end = 'pointer-events-auto h-(--side) w-(--end) shrink-0 bg-white'
+  const slant = 'pointer-events-auto -mx-px h-(--side) w-6 shrink-0 bg-white'
+  return (
+    <div aria-hidden="true" className="absolute inset-x-0 top-0 flex items-start [filter:drop-shadow(0_1px_0_#dcdcdc)_drop-shadow(0_5px_12px_rgb(0_0_0/0.07))]">
+      <span className={end} />
+      <span className={`${slant} [clip-path:polygon(0_0,100%_0,100%_var(--mid),0_100%)]`} />
+      <span className="pointer-events-auto h-(--mid) min-w-0 flex-1 bg-white" />
+      <span className={`${slant} [clip-path:polygon(0_0,100%_0,100%_100%,0_var(--mid))]`} />
+      <span className={`${end} max-lg:w-24`} />
+    </div>
   )
 }
 
@@ -47,101 +69,90 @@ export default function Navbar() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 px-3 pt-3 text-[#111] sm:pt-6">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: -24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
-          className="pointer-events-auto relative mx-auto max-w-[67rem]"
-        >
-          <div className="flex h-16 items-center justify-between rounded-md bg-[#fcf9f3] p-2 pl-4 shadow-lg shadow-black/10">
-            <a href={SITE} aria-label="Bidyut Innovations home" className="flex items-center gap-2">
-              <img src="/brand/bidyut-logo.png" alt="" width="30" height="30" />
-              <motion.span {...blurIn} custom={0.2} className="font-display text-lg font-semibold tracking-wide">
-                BIDYUT
-              </motion.span>
-            </a>
+      <motion.header
+        ref={ref}
+        initial={{ y: '-100%' }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-30 h-(--side) text-[#0b1118] [--end:9.5rem] [--mid:2rem] [--side:3.5rem] lg:[--end:12.5rem] lg:[--mid:2.875rem] lg:[--side:4.5rem] xl:[--end:16.25rem]"
+      >
+        <Shape />
 
-            <nav aria-label="Main" className="absolute left-1/2 hidden h-full -translate-x-1/2 items-center gap-10 text-[15px] lg:flex">
-              {LINKS.map(({ label, href, children }, i) =>
+        <a href={SITE} aria-label="Bidyut Innovations home" className="pointer-events-auto absolute top-0 left-0 flex h-(--side) items-center gap-2.5 pl-5 lg:pl-8 xl:pl-20">
+          <img src="/brand/bidyut-logo.png" alt="" width="28" height="28" />
+          <motion.span {...blurIn} custom={0.2} className="font-display text-base font-semibold tracking-wide">
+            BIDYUT
+          </motion.span>
+        </a>
+
+        <nav aria-label="Main" className="absolute top-0 right-(--end) left-(--end) hidden h-(--mid) items-center justify-center gap-[clamp(1rem,3vw,3rem)] lg:flex">
+          {LINKS.map(({ label, href, children }, i) => (
+            <div
+              key={label}
+              className="pointer-events-auto relative flex h-full items-center"
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setMenu(children ? label : null)}
+              onPointerLeave={(e) => e.pointerType === 'mouse' && setMenu(null)}
+              onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(null)}
+            >
+              <a href={href} onFocus={() => setMenu(children ? label : null)} aria-expanded={children ? menu === label : undefined} className={`group ${caps}`}>
+                <motion.span {...blurIn} custom={0.3 + i * 0.08} className="block border-b border-transparent py-1 transition-colors group-hover:border-current">
+                  {label}
+                </motion.span>
+              </a>
+              <AnimatePresence>
+                {children && menu === label && (
+                  <motion.div {...reveal} className="absolute top-full left-1/2 -ml-28 pt-1">
+                    <ul className="w-56 rounded-[4px] border border-black/10 bg-white p-2 text-sm shadow-xl shadow-black/10">
+                      {children.map((child) => (
+                        <li key={child.href}>
+                          <a href={child.href} className="block rounded-[4px] px-3 py-2 hover:bg-brand/10 hover:text-brand">
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          ))}
+        </nav>
+
+        <div className="absolute top-0 right-0 flex h-(--side) items-center pr-5 lg:pr-8 xl:pr-20">
+          <ContactButton className="pointer-events-auto hidden lg:flex" />
+          <button type="button" aria-expanded={mobileOpen} aria-controls="mobile-menu" onClick={() => setMobileOpen((v) => !v)} className={`pointer-events-auto cursor-pointer py-3 lg:hidden ${caps}`}>
+            {mobileOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
+
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.nav {...reveal} id="mobile-menu" aria-label="Main" className="pointer-events-auto absolute inset-x-3 top-full mt-2 max-h-[calc(100svh-5rem)] overflow-y-auto rounded-[4px] border border-black/10 bg-white p-2 shadow-xl shadow-black/10 lg:hidden">
+              {LINKS.map(({ label, href, children }) =>
                 children ? (
-                  <div
-                    key={label}
-                    className="relative flex h-full items-center"
-                    onPointerEnter={(e) => e.pointerType === 'mouse' && setMenu(label)}
-                    onPointerLeave={(e) => e.pointerType === 'mouse' && setMenu(null)}
-                    onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(null)}
-                  >
-                    <button type="button" aria-expanded={menu === label} onClick={() => setMenu(menu === label ? null : label)} className="flex cursor-pointer items-center gap-1 hover:text-brand">
-                      <motion.span {...blurIn} custom={0.3 + i * 0.08} className="flex items-center gap-1">
-                        {label}
-                        <Plus open={menu === label} />
-                      </motion.span>
+                  <div key={label}>
+                    <button type="button" aria-expanded={section === label} onClick={() => setSection(section === label ? null : label)} className={`flex w-full cursor-pointer items-center justify-between px-3 py-3.5 ${caps}`}>
+                      {label}
+                      <Plus open={section === label} />
                     </button>
-                    <AnimatePresence>
-                      {menu === label && (
-                        <motion.div initial={{ opacity: 0, y: -6, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -6, filter: 'blur(8px)' }} transition={{ duration: 0.3 }} className="absolute top-full -left-4 pt-1.5">
-                          <ul className="w-56 rounded-md bg-[#fcf9f3] p-2 shadow-xl">
-                            {children.map((child) => (
-                              <li key={child.href}>
-                                <a href={child.href} className="block rounded px-3 py-2 hover:bg-brand/10 hover:text-brand">
-                                  {child.label}
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {section === label &&
+                      children.map((child) => (
+                        <a key={child.href} href={child.href} className="block px-6 py-2 text-sm text-[#555]">
+                          {child.label}
+                        </a>
+                      ))}
                   </div>
                 ) : (
-                  <a key={label} href={href} className="hover:text-brand">
-                    <motion.span {...blurIn} custom={0.3 + i * 0.08} className="inline-block">
-                      {label}
-                    </motion.span>
+                  <a key={label} href={href} className={`block px-3 py-3.5 ${caps}`}>
+                    {label}
                   </a>
                 ),
               )}
-            </nav>
-
-            <ContactButton className="hidden h-12 w-[102px] lg:flex" />
-
-            <button type="button" aria-expanded={mobileOpen} aria-controls="mobile-menu" onClick={() => setMobileOpen((v) => !v)} className="flex h-12 cursor-pointer items-center gap-2 px-3 text-[15px] lg:hidden">
-              Menu
-              <Plus open={mobileOpen} />
-            </button>
-          </div>
-
-          <AnimatePresence>
-            {mobileOpen && (
-              <motion.nav id="mobile-menu" aria-label="Main" initial={{ opacity: 0, y: -8, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -8, filter: 'blur(8px)' }} className="absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-md bg-[#fcf9f3] p-2 lg:hidden">
-                {LINKS.map(({ label, href, children }) =>
-                  children ? (
-                    <div key={label}>
-                      <button type="button" aria-expanded={section === label} onClick={() => setSection(section === label ? null : label)} className="flex w-full cursor-pointer items-center justify-between px-3 py-3">
-                        {label}
-                        <Plus open={section === label} />
-                      </button>
-                      {section === label &&
-                        children.map((child) => (
-                          <a key={child.href} href={child.href} className="block px-6 py-2 text-sm text-[#555]">
-                            {child.label}
-                          </a>
-                        ))}
-                    </div>
-                  ) : (
-                    <a key={label} href={href} className="block px-3 py-3">
-                      {label}
-                    </a>
-                  ),
-                )}
-                <ContactButton className="mt-2 h-12" />
-              </motion.nav>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      </header>
+              <ContactButton className="mt-2 flex" />
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </motion.header>
     </MotionConfig>
   )
 }
