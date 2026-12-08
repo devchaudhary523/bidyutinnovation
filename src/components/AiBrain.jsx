@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { blurInView } from '../blurIn'
 import { SITE } from '../links'
 import Aurora from './Aurora'
+import Constellation from './Constellation'
 import ParticleBrain from './ParticleBrain'
 
 // `place` positions the label; `line` is where its dashed line starts and ends,
@@ -27,6 +28,7 @@ export default function AiBrain() {
     <MotionConfig reducedMotion="user">
       <section id="ai" className="relative flex min-h-svh items-center overflow-hidden bg-night px-5 py-24 text-cream sm:px-10 lg:px-20 pinned:sticky pinned:top-0 pinned:h-svh pinned:pt-20 pinned:pb-0">
         <Aurora />
+        <Constellation />
 
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
           <motion.div {...blurInView} className="relative mx-auto aspect-square w-full max-w-[40rem] sm:aspect-[6/5] pinned:max-w-[min(40rem,(100svh-8rem)*1.2)]">

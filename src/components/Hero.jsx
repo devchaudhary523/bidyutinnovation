@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { blurIn } from '../blurIn'
 import { SITE } from '../links'
 import Aurora from './Aurora'
+import Constellation from './Constellation'
 import ParticleField from './ParticleField'
 
 // Shown in this order. The extra settings tune how each picture is turned into dots.
@@ -65,8 +66,9 @@ export default function Hero() {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative flex min-h-svh flex-col overflow-hidden bg-night text-cream">
-        {/* Drifting light, behind the particles */}
+        {/* Drifting light and a network of dots, behind the particles */}
         <Aurora />
+        <Constellation />
         <ParticleField shapes={SHAPES} active={active} stageRef={stageRef} />
 
         <h1

@@ -53,7 +53,7 @@ export default function SmartCity() {
       {art && <CityScreen />}
       <div className="bi-city-headline">
         <motion.p {...blurInView}>
-          Smart City <span className="bi-grad">Bidyut Innovation</span>
+          Bidyut <span className="bi-grad">Smart City</span>
         </motion.p>
       </div>
       <div className="bi-city-fade" aria-hidden="true" />

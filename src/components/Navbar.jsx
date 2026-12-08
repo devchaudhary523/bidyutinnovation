@@ -2,6 +2,7 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { blurIn } from '../blurIn'
 import { LINKS, SITE } from '../links'
+import ScrollBend from './ScrollBend'
 
 const caps = 'text-[11px] font-semibold tracking-[0.18em] uppercase'
 const reveal = {
@@ -50,6 +51,14 @@ export default function Navbar() {
   const [menu, setMenu] = useState(null) // label of the open desktop dropdown
   const [mobileOpen, setMobileOpen] = useState(false)
   const [section, setSection] = useState(null) // open group in the mobile menu
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // Escape or a click elsewhere closes whatever is open.
   useEffect(() => {
@@ -76,6 +85,7 @@ export default function Navbar() {
         transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
         className="pointer-events-none fixed inset-x-0 top-0 z-30 h-(--side) text-[#0b1118] [--end:9.5rem] [--mid:2rem] [--side:3.5rem] lg:[--end:12.5rem] lg:[--mid:2.875rem] lg:[--side:4.5rem] xl:[--end:16.25rem]"
       >
+        <ScrollBend shown={scrolled} />
         <Shape />
 
         <a href={SITE} aria-label="Bidyut Innovations home" className="pointer-events-auto absolute top-0 left-0 flex h-(--side) items-center gap-2.5 pl-5 lg:pl-8 xl:pl-20">
