@@ -31,7 +31,7 @@ export default function AiBrain() {
         <Constellation />
 
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
-          <motion.div {...blurInView} className="relative mx-auto aspect-square w-full max-w-[40rem] sm:aspect-[6/5] pinned:max-w-[min(40rem,(100svh-8rem)*1.2)]">
+          <div className="relative mx-auto aspect-square w-full max-w-[40rem] sm:aspect-[6/5] pinned:max-w-[min(40rem,(100svh-8rem)*1.2)]">
             <div aria-hidden="true" className="absolute inset-[4%] rounded-full bg-[radial-gradient(closest-side,rgb(129_120_248/0.6),rgb(79_70_229/0.25)_60%,transparent)]" />
             <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
               {SKILLS.map((skill, i) => {
@@ -65,7 +65,7 @@ export default function AiBrain() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           <div className="flex flex-col items-start gap-6">
             <motion.p {...blurInView} custom={0.15} className="flex items-center gap-2.5 rounded-[4px] border border-white/15 px-3 py-1.5 text-sm font-medium text-brand-light">

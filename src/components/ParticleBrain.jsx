@@ -4,7 +4,6 @@ import { brainPoints } from './brainPoints'
 
 const vertexShader = /* glsl */ `
   uniform float uTime;
-  uniform float uProgress;
   uniform float uSize;
   attribute vec3 aNormal;
   attribute float aLine;
@@ -13,12 +12,13 @@ const vertexShader = /* glsl */ `
   varying float vAlpha;
 
   void main() {
-    // Gather in from a loose cloud, then breathe gently.
-    float t = clamp(uProgress * 1.6 - aSeed * 0.6, 0.0, 1.0);
-    float scatter = pow(1.0 - t, 3.0);
-    vec3 drift = vec3(sin(aSeed * 91.0), cos(aSeed * 47.0), sin(aSeed * 23.0));
-    vec3 p = position + drift * scatter * 1.8;
-    p += aNormal * sin(uTime * 1.3 + aSeed * 40.0) * 0.008;
+    // The brain breathes gently.
+    vec3 p = position + aNormal * sin(uTime * 1.3 + aSeed * 40.0) * 0.008;
+
+    // About one point in nine drifts off the surface, fading as it goes, then starts again.
+    float emit = step(0.89, fract(aSeed * 7.13));
+    float life = fract(uTime * 0.11 + aSeed * 5.0);
+    p += (aNormal + vec3(0.0, 0.35, 0.0)) * emit * life * 0.4;
 
     vec4 view = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * view;
@@ -34,11 +34,12 @@ const vertexShader = /* glsl */ `
     vColor = mix(low, high, height);
     vColor = mix(vColor, vec3(1.0), clamp(rim * 0.55 + aLine * 0.4, 0.0, 1.0));
 
-    float twinkle = 0.8 + 0.2 * sin(uTime * 2.4 + aSeed * 200.0);
     // The far side stays faint, so the near side reads as solid.
     float lit = 0.62 + rim * 0.5 + aLine * 0.5;
-    vAlpha = lit * mix(0.1, 1.0, front) * twinkle * t;
-    gl_PointSize = uSize * (0.7 + aSeed * 0.7) * (4.0 / -view.z);
+    float twinkle = 0.8 + 0.2 * sin(uTime * 2.4 + aSeed * 200.0);
+    float drifting = mix(1.0, (1.0 - life) * (1.0 - life), emit);
+    vAlpha = lit * mix(0.1, 1.0, front) * twinkle * drifting;
+    gl_PointSize = uSize * (0.7 + aSeed * 0.7) * mix(1.0, 1.0 - 0.45 * life, emit) * (4.0 / -view.z);
   }
 `
 
@@ -109,7 +110,8 @@ function createCore() {
   return { group, halo, dispose }
 }
 
-// A brain made of points that keeps turning.
+// A brain made of points at a three-quarter angle. It sways slowly rather than
+// spinning, breathes, twinkles and lets off drifting particles.
 export default function ParticleBrain() {
   const hostRef = useRef(null)
 
@@ -130,7 +132,7 @@ export default function ParticleBrain() {
 
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 20)
-    const uniforms = { uTime: { value: 0 }, uProgress: { value: reduced ? 1 : 0 }, uSize: { value: ratio * 2.8 } }
+    const uniforms = { uTime: { value: 0 }, uSize: { value: ratio * 2.8 } }
     const geometry = new THREE.BufferGeometry()
     const material = new THREE.ShaderMaterial({
       uniforms,
@@ -144,10 +146,10 @@ export default function ParticleBrain() {
     points.frustumCulled = false
     scene.add(points)
     const core = createCore()
-    points.add(core.group) // turns with the brain
+    points.add(core.group)
 
     let built = false
-    // Worked out only when the section is first reached.
+    // Worked out shortly before the section is reached, so it is there when it arrives.
     const build = () => {
       const { positions, normals, lines } = brainPoints(small ? 35000 : 80000)
       geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
@@ -158,13 +160,11 @@ export default function ParticleBrain() {
     }
 
     const draw = () => {
-      const time = uniforms.uTime.value
-      points.rotation.y = 0.2 + (reduced ? 0 : time * 0.45) // a full turn every 14s
+      // A slow sway of about 15 degrees either side of its resting angle, not a full turn.
+      points.rotation.y = 0.2 + (reduced ? 0 : Math.sin(uniforms.uTime.value * 0.4) * 0.26)
       points.rotation.x = 0.08
       points.position.y = 0.14
-      // Grows in with the brain, then its light slowly pulses.
-      core.group.scale.setScalar(uniforms.uProgress.value)
-      core.halo.scale.setScalar(0.45 + (reduced ? 0 : Math.sin(time * 2) * 0.04))
+      core.halo.scale.setScalar(0.45 + (reduced ? 0 : Math.sin(uniforms.uTime.value * 2) * 0.04)) // the light pulses
       renderer.render(scene, camera)
     }
 
@@ -185,14 +185,13 @@ export default function ParticleBrain() {
     const cover = host.closest('section').nextElementSibling
     const tick = (now) => {
       if (cover && cover.getBoundingClientRect().top <= 0) return
-      const delta = Math.min((now - last) / 1000, 0.05)
+      uniforms.uTime.value += Math.min((now - last) / 1000, 0.05)
       last = now
-      uniforms.uTime.value += delta
-      uniforms.uProgress.value = Math.min(1, uniforms.uProgress.value + delta / 2.2)
       draw()
     }
 
-    // Only animate while on screen.
+    // Worked out a screen before it is reached, so it is there when it arrives;
+    // animated only while on, or close to, the screen.
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !built) build()
@@ -200,7 +199,7 @@ export default function ParticleBrain() {
           if (built) draw()
         } else renderer.setAnimationLoop(entry.isIntersecting ? tick : null)
       },
-      { threshold: 0.2 },
+      { rootMargin: '100% 0px' },
     )
     seen.observe(host)
 
