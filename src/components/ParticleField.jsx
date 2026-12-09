@@ -60,12 +60,12 @@ const figureVertex = /* glsl */ `
     float shine = (1.0 - smoothstep(0.0, 70.0, abs((pos.x - uCenter.x) * 0.5 + (pos.y - uCenter.y) - sweep))) * uMotion;
 
     vColor = color * (1.0 + shine * 0.9 + spark * 1.5);
-    vAlpha = twinkle * mix(0.6, 0.85, crisp) + spark * 0.3;
+    vAlpha = twinkle * mix(0.6, 1.0, crisp) + spark * 0.45;
 
     vec4 mv = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mv;
-    float body = mix(0.9 + seed.y * seed.y * 2.0, 1.5 + seed.y * 0.5, crisp);
-    gl_PointSize = (body + spark * mix(4.0, 2.0, crisp)) * uSize * uRatio;
+    float body = mix(0.9 + seed.y * seed.y * 2.0, 1.9 + seed.y * 0.6, crisp);
+    gl_PointSize = (body + spark * mix(4.0, 3.2, crisp)) * uSize * uRatio;
   }
 `
 

@@ -110,7 +110,7 @@ export async function sampleImage(options, count) {
     const shade = Math.min(Math.max(0.55 + (l - 0.55) * contrast, 0), 1)
     const colour = ramp(0.12 + shade * 0.8 + blueGlow * 0.5)
     // In detailed pictures dark areas are also dimmer, so features stand out.
-    const dim = detailed ? Math.min(1, 0.22 + shade * shade + blueGlow) : 1
+    const dim = detailed ? Math.min(1, 0.4 + shade * shade * 1.1 + blueGlow) : 1
     // Dissolve the bottom edge, where a photo is cropped.
     const fromBottom = (maxY - y) / boxH
     const fade = fadeBottom ? Math.min(1, 0.15 + fromBottom * 7) : 1
