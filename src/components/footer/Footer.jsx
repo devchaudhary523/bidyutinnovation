@@ -1,6 +1,6 @@
 import { MotionConfig, motion } from 'framer-motion'
 import { blurInView } from '../../blurIn'
-import { CONTACT_EMAIL, FOOTER_COLUMNS, LEGAL_LINKS, SITE, SOCIAL_LINKS } from '../../links'
+import { CONTACT_EMAIL, FOOTER_COLUMNS, LEGAL_LINKS, SOCIAL_LINKS } from '../../links'
 import SmartCity from './SmartCity'
 
 const YEAR = new Date().getFullYear()
@@ -41,7 +41,7 @@ export default function Footer() {
         <div className="mx-auto w-full max-w-[96rem] px-5 pt-16 pb-6 sm:px-10 lg:px-16 onescreen:pt-3 onescreen:pb-0">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 xl:grid-cols-[1.45fr_1.2fr_1.15fr_0.8fr_1.1fr] xl:gap-10 onescreen:gap-y-0">
             <motion.section {...blurInView} aria-label="About Bidyut Innovation" className="col-span-2 md:col-span-3 xl:col-span-1">
-              <a href={SITE} aria-label="Bidyut Innovation home" className={`inline-flex items-center gap-3 text-white ${focus}`}>
+              <a href="/" aria-label="Bidyut Innovation home" className={`inline-flex items-center gap-3 text-white ${focus}`}>
                 <span aria-hidden="true" className="size-11 onescreen:size-9 bg-white [mask-image:url(/brand/bidyut-logo.png)] [mask-size:contain] [mask-position:center] [mask-repeat:no-repeat]" />
                 <span className="font-display text-xl font-semibold">Bidyut Innovation</span>
               </a>

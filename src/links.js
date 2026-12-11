@@ -3,7 +3,7 @@ export const SITE = 'https://bidyut-innovation.vercel.app'
 
 // Entries with "children" also open a dropdown.
 export const LINKS = [
-  { label: 'Home', href: SITE },
+  { label: 'Home', href: '/' },
   {
     label: 'Education',
     href: `${SITE}/schools`,
@@ -31,7 +31,7 @@ export const LINKS = [
     ],
   },
   { label: 'Gallery', href: `${SITE}/gallery` },
-  { label: 'About', href: `${SITE}/about` },
+  { label: 'About', href: '/about' },
 ]
 
 // Footer links, matching the footer on the reference website.
@@ -64,7 +64,7 @@ export const FOOTER_COLUMNS = [
   {
     title: 'Company',
     links: [
-      { label: 'About Us', href: `${SITE}/about` },
+      { label: 'About Us', href: '/about' },
       { label: 'Our Projects', href: `${SITE}/schools#projects` },
       { label: 'Gallery', href: `${SITE}/gallery` },
       { label: 'Careers', href: `mailto:${EMAIL}?subject=Careers` },

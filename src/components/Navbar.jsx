@@ -91,7 +91,7 @@ export default function Navbar() {
         <ScrollBend shown={scrolled} />
         <Shape />
 
-        <a href={SITE} aria-label="Bidyut Innovations home" className="pointer-events-auto absolute top-0 left-0 flex h-(--side) items-center gap-2.5 pl-5 lg:pl-8 xl:pl-20">
+        <a href="/" aria-label="Bidyut Innovations home" className="pointer-events-auto absolute top-0 left-0 flex h-(--side) items-center gap-2.5 pl-5 lg:pl-8 xl:pl-20">
           <img src="/brand/bidyut-logo.png" alt="" width="28" height="28" />
           <motion.span {...intro} custom={0.2} className="font-display text-base font-semibold tracking-wide">
             BIDYUT

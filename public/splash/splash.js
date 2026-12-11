@@ -18,6 +18,8 @@
 
   const splash = document.querySelector('.bs-splash')
   if (!splash) return
+  // The preloader belongs to the home page only.
+  if (location.pathname !== '/') return splash.remove()
 
   // Read by src/splash.js, so the hero waits to animate until it can be seen.
   window.biSplashActive = true

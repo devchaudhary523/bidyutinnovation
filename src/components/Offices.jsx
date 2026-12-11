@@ -9,7 +9,12 @@ const STAY = 2.8 // seconds in each city
 const TRAVEL = 1.6 // seconds to the next one
 const STOP = STAY + TRAVEL
 
-export default function Offices() {
+// `centered` puts a large heading above the tabs and map (About page).
+export default function Offices({
+  title = 'Five cities, one team and Infinite Visions',
+  intro = 'Headquartered in Indore, with offices in Bengaluru, Hyderabad, Mumbai and Delhi.',
+  centered = false,
+}) {
   const sectionRef = useRef(null)
   const tabsRef = useRef(null)
   const clock = useRef(0)
@@ -71,19 +76,27 @@ export default function Offices() {
     setActive(index)
   }
 
+  const header = (
+    <div className={`flex flex-col gap-4 ${centered ? 'mx-auto max-w-4xl items-center text-center' : ''}`}>
+      <motion.h2
+        {...blurInView}
+        className={`leading-tight font-medium text-balance ${centered ? 'text-[clamp(2rem,4.4vw,3.5rem)] tracking-tight' : 'text-[clamp(2rem,3.4vw,2.75rem)]'}`}
+      >
+        {title}
+      </motion.h2>
+      <motion.p {...blurInView} custom={0.15} className={`text-base text-[#4d4a6b] sm:text-lg ${centered ? 'max-w-3xl text-balance' : 'max-w-xl'}`}>
+        {intro}
+      </motion.p>
+    </div>
+  )
+
   return (
     <MotionConfig reducedMotion="user">
-      <section ref={sectionRef} id="offices" className="relative overflow-hidden bg-white px-5 py-20 text-[#17133a] sm:px-10 lg:flex lg:min-h-svh lg:items-center lg:px-20 lg:pt-28 lg:pb-8">
+      <section ref={sectionRef} id="offices" className={`relative overflow-hidden bg-white px-5 py-20 text-[#17133a] sm:px-10 lg:px-20 ${centered ? 'lg:pt-24 lg:pb-8' : 'lg:flex lg:min-h-svh lg:items-center lg:pt-28 lg:pb-8'}`}>
+        {centered && <div className="relative mb-10 lg:mb-6">{header}</div>}
         <div className="relative grid w-full gap-10 lg:grid-cols-[11fr_9fr] lg:items-center">
           <div className="flex min-w-0 flex-col gap-8">
-            <div className="flex flex-col gap-4">
-              <motion.h2 {...blurInView} className="text-[clamp(2rem,3.4vw,2.75rem)] leading-tight font-medium text-balance">
-                Five cities, one team and Infinite Visions
-              </motion.h2>
-              <motion.p {...blurInView} custom={0.15} className="max-w-xl text-base text-[#4d4a6b] sm:text-lg">
-                Headquartered in Indore, with offices in Bengaluru, Hyderabad, Mumbai and Delhi.
-              </motion.p>
-            </div>
+            {!centered && header}
 
             <motion.div {...blurInView} custom={0.3} className="flex flex-col gap-4">
               <div ref={tabsRef} role="group" aria-label="Choose an office" className="relative flex overflow-x-auto rounded-[4px] border border-brand/15 bg-white shadow-[0_10px_30px_rgb(79_70_229/0.22)] [scrollbar-width:none]">
@@ -127,7 +140,7 @@ export default function Offices() {
           </div>
 
           <motion.div {...blurInView} custom={0.2} className="flex flex-col gap-3">
-            <div className="flex h-[26rem] items-center justify-center [container-type:size] lg:h-[calc(100svh-11rem)] lg:min-h-[30rem]">
+            <div className={`flex h-[26rem] items-center justify-center [container-type:size] ${centered ? 'lg:h-[calc(100svh-22rem)] lg:min-h-[27rem]' : 'lg:h-[calc(100svh-11rem)] lg:min-h-[30rem]'}`}>
               <OfficeMap active={active} />
             </div>
             <p className="text-center text-[11px] text-[#4d4a6b]">
