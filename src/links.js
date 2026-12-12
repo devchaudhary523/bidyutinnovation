@@ -31,6 +31,7 @@ export const LINKS = [
     ],
   },
   { label: 'Gallery', href: `${SITE}/gallery` },
+  { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
 ]
 

@@ -2,6 +2,7 @@ import AboutHero from './components/about/AboutHero'
 import LeaderMessages from './components/about/LeaderMessages'
 import CoreValues from './components/about/CoreValues'
 import ContactForm from './components/about/ContactForm'
+import BlogPage from './components/blog/BlogPage'
 import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Footer from './components/footer/Footer'
@@ -13,11 +14,23 @@ import Robotics from './components/Robotics'
 import SideScroll from './components/SideScroll'
 import WhyChooseUs from './components/WhyChooseUs'
 
-// There is no router: the About page is picked by its address.
-const isAbout = window.location.pathname.replace(/\/+$/, '') === '/about'
+// There is no router: the page is picked by its address.
+const path = window.location.pathname.replace(/\/+$/, '')
 
 function App() {
-  if (isAbout) {
+  if (path === '/blog') {
+    return (
+      <>
+        <Navbar />
+        <main>
+          <BlogPage />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
+  if (path === '/about') {
     return (
       <>
         <Navbar />
