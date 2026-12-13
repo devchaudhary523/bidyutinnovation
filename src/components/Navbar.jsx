@@ -24,7 +24,7 @@ function MegaList({ mega, className }) {
         const Icon = MEGA_ICONS[icon]
         return (
           <li key={href}>
-            <a href={href} className="group/item flex items-start gap-4 rounded-[10px] outline-offset-4">
+            <a href={href} className="group/item -m-3 flex items-start gap-4 rounded-[12px] p-3 transition-colors hover:bg-brand/8 focus-visible:bg-brand/8">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-white transition-colors group-hover/item:bg-brand-dark">
                 <Icon size={20} stroke={1.8} aria-hidden="true" />
               </span>

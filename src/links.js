@@ -11,7 +11,7 @@ export const LINKS = [
     mega: {
       heading: 'Education solutions',
       items: [
-        { label: 'Robotics & AI Labs', desc: 'Complete lab solutions with robotic components, installation, and implementation support.', icon: 'robot', href: `${SITE}/schools/robotics-lab` },
+        { label: 'Robotics & AI Labs', desc: 'Complete lab solutions with robotic components, installation, and implementation support.', icon: 'robot', href: '/education/robotics-lab' },
         { label: 'Composite & Skill Labs', desc: 'Integrated learning spaces supporting practical education, vocational skills, and Kaushal Bodh.', icon: 'tools', href: `${SITE}/schools/programs#composite-skill-labs` },
         { label: 'STREAM Curriculum & Books', desc: 'Grade-wise Robotics, AI, and Computer Education aligned with NEP 2020 and NCF.', icon: 'books', href: `${SITE}/schools/curriculum` },
         { label: 'Teacher Training & Support', desc: 'Hands-on educator training, curriculum implementation, and ongoing academic support.', icon: 'teacher', href: `${SITE}/schools/teacher-training` },
@@ -24,7 +24,7 @@ export const LINKS = [
     children: [
       { label: 'Schools overview', href: `${SITE}/schools` },
       { label: 'Curriculum', href: `${SITE}/schools/curriculum` },
-      { label: 'Robotics lab', href: `${SITE}/schools/robotics-lab` },
+      { label: 'Robotics lab', href: '/education/robotics-lab' },
       { label: 'Composite skill labs', href: `${SITE}/schools/programs#composite-skill-labs` },
       { label: 'Teacher training', href: `${SITE}/schools/teacher-training` },
       { label: 'LMS', href: `${SITE}/lms` },
@@ -56,7 +56,7 @@ export const FOOTER_COLUMNS = [
   {
     title: 'Education Solutions',
     links: [
-      { label: 'Robotics & AI Labs', href: `${SITE}/schools/robotics-lab` },
+      { label: 'Robotics & AI Labs', href: '/education/robotics-lab' },
       { label: 'Composite & Skill Labs', href: `${SITE}/schools/programs#composite-skill-labs` },
       { label: 'STREAM Curriculum & Books', href: `${SITE}/schools/curriculum` },
       { label: 'Teacher Training', href: `${SITE}/schools/teacher-training` },

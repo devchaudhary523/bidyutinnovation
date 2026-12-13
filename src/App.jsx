@@ -11,9 +11,14 @@ import FeatureSection from './components/education/FeatureSection'
 import { SCHOOL_SECTIONS } from './components/education/schoolSections'
 import StudentProjects from './components/education/StudentProjects'
 import LmsFlow from './components/education/LmsFlow'
+import WhatsIncluded from './components/education/WhatsIncluded'
+import InsideLabs from './components/education/InsideLabs'
+import CurriculumIntegration from './components/education/CurriculumIntegration'
+import CompositeLabs from './components/education/CompositeLabs'
 import SchoolsTrust from './components/education/SchoolsTrust'
 import SchoolCta from './components/education/SchoolCta'
 import Testimonials from './components/education/Testimonials'
+import RoboticsLabHero from './components/education/RoboticsLabHero'
 import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Footer from './components/footer/Footer'
@@ -56,6 +61,38 @@ function App() {
           </div>
           <SchoolsTrust />
           <SchoolCta />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
+  if (path === '/education/robotics-lab') {
+    return (
+      <>
+        <Navbar />
+        <main>
+          <RoboticsLabHero />
+          <WhatsIncluded />
+          <InsideLabs />
+          <CurriculumIntegration />
+          <CompositeLabs />
+          <SchoolCta
+            id="build-your-lab"
+            title={
+              <>
+                Let’s Build a Future&#8209;Ready Robotics &amp; AI Lab <span className="text-[#a5a0ff]">for Your School</span>
+              </>
+            }
+            text="Every school has unique educational goals. Our tailored, results-driven solutions help institutions establish Robotics & AI Labs, Composite Labs, and skill-based learning environments supported by structured curriculum, teacher training, and ongoing implementation assistance."
+            href="/about#contact"
+            cutout
+            backdrop="bg-[#f7f7f7]"
+            fullWidth
+            image="/education/cta-teacher.webp"
+            alt="A student and a teacher building a four-wheeled robot together"
+            size={[1200, 638]}
+          />
         </main>
         <Footer />
       </>
