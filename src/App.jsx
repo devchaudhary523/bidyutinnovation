@@ -11,6 +11,7 @@ import FeatureSection from './components/education/FeatureSection'
 import { SCHOOL_SECTIONS } from './components/education/schoolSections'
 import StudentProjects from './components/education/StudentProjects'
 import LmsFlow from './components/education/LmsFlow'
+import Testimonials from './components/education/Testimonials'
 import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Footer from './components/footer/Footer'
@@ -47,6 +48,7 @@ function App() {
             <FeatureSection key={s.id} {...s} />
           ))}
           <StudentProjects />
+          <Testimonials />
         </main>
         <Footer />
       </>
