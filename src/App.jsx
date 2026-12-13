@@ -1,8 +1,16 @@
+import { useEffect } from 'react'
 import AboutHero from './components/about/AboutHero'
 import LeaderMessages from './components/about/LeaderMessages'
 import CoreValues from './components/about/CoreValues'
 import ContactForm from './components/about/ContactForm'
 import BlogPage from './components/blog/BlogPage'
+import EducationHero from './components/education/EducationHero'
+import EducationStats from './components/education/EducationStats'
+import StreamSection from './components/education/StreamSection'
+import FeatureSection from './components/education/FeatureSection'
+import { SCHOOL_SECTIONS } from './components/education/schoolSections'
+import StudentProjects from './components/education/StudentProjects'
+import LmsFlow from './components/education/LmsFlow'
 import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Footer from './components/footer/Footer'
@@ -18,6 +26,33 @@ import WhyChooseUs from './components/WhyChooseUs'
 const path = window.location.pathname.replace(/\/+$/, '')
 
 function App() {
+  // A link such as /about#contact lands on its section once the page has drawn.
+  useEffect(() => {
+    if (window.location.hash) document.querySelector(window.location.hash)?.scrollIntoView()
+  }, [])
+
+  if (path === '/education') {
+    return (
+      <>
+        <Navbar />
+        <main>
+          <EducationHero />
+          <EducationStats />
+          <StreamSection />
+          <div aria-hidden="true" className="bg-white px-5 sm:px-10 lg:px-16">
+            <div className="mx-auto h-px max-w-[80rem] bg-linear-to-r from-transparent via-[#d4d4e0] to-transparent" />
+          </div>
+          <LmsFlow />
+          {SCHOOL_SECTIONS.map((s) => (
+            <FeatureSection key={s.id} {...s} />
+          ))}
+          <StudentProjects />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
   if (path === '/blog') {
     return (
       <>

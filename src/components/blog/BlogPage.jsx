@@ -18,7 +18,7 @@ export default function BlogPage() {
   return (
     <MotionConfig reducedMotion="user">
       {/* Same background as the home hero */}
-      <section className="relative flex min-h-[28rem] items-center justify-center overflow-hidden bg-night px-6 pt-24 pb-12 text-center text-white lg:min-h-[68svh]">
+      <section className="relative flex items-center justify-center overflow-hidden bg-night px-6 pt-32 pb-14 text-center text-white lg:pt-36 lg:pb-16">
         <Aurora />
         <Constellation />
         <div className="relative max-w-3xl">

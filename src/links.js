@@ -6,7 +6,7 @@ export const LINKS = [
   { label: 'Home', href: '/' },
   {
     label: 'Education',
-    href: `${SITE}/schools`,
+    href: '/education',
     children: [
       { label: 'Schools overview', href: `${SITE}/schools` },
       { label: 'Curriculum', href: `${SITE}/schools/curriculum` },
