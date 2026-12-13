@@ -46,7 +46,7 @@ export default function PageHero({
   return (
     <MotionConfig reducedMotion="user">
       <section className="bg-white px-5 pt-32 pb-16 text-[#111] sm:px-10 lg:px-16 lg:pt-36 lg:pb-24">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 text-center">
           <motion.nav {...blurIn} aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center gap-3">
             {crumbs.map(({ label, href }, i) => (
               <Fragment key={label}>
@@ -68,11 +68,11 @@ export default function PageHero({
             ))}
           </motion.nav>
 
-          <motion.h1 {...blurIn} custom={0.1} className="text-[clamp(2.75rem,8vw,3.5rem)] leading-[1.05] font-medium tracking-tight text-balance">
+          <motion.h1 {...blurIn} custom={0.1} className="text-[clamp(1.875rem,8vw,3.5rem)] leading-[1.1] font-medium tracking-tight text-balance">
             {titleTop}{' '}
             <span className="block bg-linear-to-r from-[#7c3aed] to-[#4f46e5] bg-clip-text text-transparent">{titleAccent}</span>
           </motion.h1>
-          <motion.p {...blurIn} custom={0.25} className="text-base leading-relaxed text-[#5b5d6e] sm:text-lg">
+          <motion.p {...blurIn} custom={0.25} className="max-w-3xl text-base leading-relaxed text-[#5b5d6e] sm:text-lg">
             {text}
           </motion.p>
           <motion.div {...blurIn} custom={0.4} className="flex flex-wrap justify-center gap-3">
