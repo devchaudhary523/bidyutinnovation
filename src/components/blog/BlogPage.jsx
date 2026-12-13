@@ -12,7 +12,8 @@ const formatDate = (date) =>
   new Date(`${date}T00:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
 export default function BlogPage() {
-  const [tab, setTab] = useState(TABS[0])
+  // /blog#education (the Education menu's Blog link) opens on that tab.
+  const [tab, setTab] = useState(() => TABS.find((name) => name.toLowerCase() === window.location.hash.slice(1).toLowerCase()) ?? TABS[0])
   const posts = tab === TABS[0] ? POSTS : POSTS.filter((post) => post.area === tab)
 
   return (

@@ -14,7 +14,7 @@ export const LINKS = [
       { label: 'Composite skill labs', href: `${SITE}/schools/programs#composite-skill-labs` },
       { label: 'Teacher training', href: `${SITE}/schools/teacher-training` },
       { label: 'LMS', href: `${SITE}/lms` },
-      { label: 'Blog', href: `${SITE}/schools/blog` },
+      { label: 'Blog', href: '/blog#education' },
     ],
   },
   {
@@ -48,7 +48,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Teacher Training', href: `${SITE}/schools/teacher-training` },
       { label: 'Digital Learning (LMS)', href: `${SITE}/lms` },
       { label: 'Competitions & Innovation', href: `${SITE}/schools#projects` },
-      { label: 'Blog', href: `${SITE}/schools/blog` },
+      { label: 'Blog', href: '/blog#education' },
     ],
   },
   {
