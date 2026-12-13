@@ -19,7 +19,7 @@ export const LINKS = [
         { label: 'Competitions & Innovation', desc: 'Robotics competitions, student projects, exhibitions, and innovation challenges.', icon: 'trophy', href: `${SITE}/schools#projects` },
         { label: 'Education Blog', desc: 'Stories, guides, and ideas on robotics, AI, and hands-on learning in schools.', icon: 'blog', href: '/blog#education' },
       ],
-      all: { label: 'View all Education Solutions', href: `${SITE}/schools` },
+      all: { label: 'View all Education Solutions', href: '/education/solutions' },
     },
     children: [
       { label: 'Schools overview', href: `${SITE}/schools` },

@@ -18,7 +18,8 @@ import CompositeLabs from './components/education/CompositeLabs'
 import SchoolsTrust from './components/education/SchoolsTrust'
 import SchoolCta from './components/education/SchoolCta'
 import Testimonials from './components/education/Testimonials'
-import RoboticsLabHero from './components/education/RoboticsLabHero'
+import ProgramsList from './components/education/ProgramsList'
+import PageHero from './components/education/PageHero'
 import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Footer from './components/footer/Footer'
@@ -67,12 +68,50 @@ function App() {
     )
   }
 
+  if (path === '/education/solutions') {
+    return (
+      <>
+        <Navbar />
+        <main>
+          <PageHero
+            crumbs={[{ label: 'Home', href: '/' }, { label: 'Education Solutions' }]}
+            titleTop="Complete Robotics, AI & STREAM"
+            titleAccent="Education Solutions for Schools"
+            text="Bidyut Innovation offers integrated educational solutions combining Robotics & AI Labs, Composite Labs, STREAM curriculum, teacher training, digital learning, and skill-based education. Our programmes help schools create engaging, practical, and future-ready learning environments."
+            ticker={['Robotics & AI Labs', 'STREAM Curriculum & Books', 'Composite & Skill Labs', 'Teacher Training & Support', 'Digital Learning (LMS)', 'Competitions & Innovation']}
+            video="/education/solutions-hero.mp4"
+            poster="/education/solutions-hero.webp"
+            videoLabel="Students running a wheeled robot built from a kit on a competition mat"
+          />
+          <ProgramsList />
+          <SchoolCta
+            id="build-your-environment"
+            title={
+              <>
+                Let’s Build a Future-Ready <span className="text-[#a5a0ff]">Learning Environment</span>
+              </>
+            }
+            text="Every school has unique educational goals. Our tailored, results-driven solutions help institutions identify the right combination of Robotics & AI Labs, Composite Labs, structured curriculum, teacher training, and future-ready skills development programmes to create an engaging and innovative learning environment."
+            href="/about#contact"
+            cutout
+            backdrop="bg-[#f7f7f7]"
+            fullWidth
+            image="/education/cta-teacher.webp"
+            alt="A student and a teacher building a four-wheeled robot together"
+            size={[1200, 638]}
+          />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
   if (path === '/education/robotics-lab') {
     return (
       <>
         <Navbar />
         <main>
-          <RoboticsLabHero />
+          <PageHero />
           <WhatsIncluded />
           <InsideLabs />
           <CurriculumIntegration />

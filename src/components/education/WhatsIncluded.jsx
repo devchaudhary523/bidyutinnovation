@@ -120,7 +120,7 @@ export default function WhatsIncluded() {
                 <span className="hidden w-12 sm:block" />
               </div>
 
-              <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_21rem]">
+              <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_30rem]">
                 <div className="min-w-0 p-4 sm:p-6">
                   <p className="text-[13px] font-medium text-[#6b6b7b]">
                     Robotics Lab <span className="mx-1">&gt;</span> <span className="text-[#4f46e5]">What’s Included</span>
@@ -167,24 +167,21 @@ export default function WhatsIncluded() {
                       </motion.div>
                     </AnimatePresence>
                   </div>
-
-                  <p className="mt-4 text-[15px] leading-relaxed text-[#5b5d6e]">{item.desc}</p>
                 </div>
 
                 <div className="border-t border-[#ececf2] lg:border-t-0 lg:border-l">
                   <p className="px-5 pt-5 pb-3 text-lg font-medium">What’s included</p>
                   <ul className="pb-3">
-                    {ITEMS.map(({ title, Icon }, i) => {
+                    {ITEMS.map(({ title, desc, Icon }, i) => {
                       const on = i === active
                       return (
-                        <li key={title}>
+                        <li key={title} className={`border-l-[3px] transition-colors ${on ? 'border-[#4f46e5] bg-[#eef0ff]' : 'border-transparent hover:bg-[#f7f7fa]'}`}>
                           <button
                             type="button"
                             aria-pressed={on}
+                            aria-expanded={on}
                             onClick={() => setActive(i)}
-                            className={`flex w-full cursor-pointer items-center gap-3 border-l-[3px] px-4 py-3.5 text-left transition-colors ${
-                              on ? 'border-[#4f46e5] bg-[#eef0ff]' : 'border-transparent hover:bg-[#f7f7fa]'
-                            }`}
+                            className="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-left"
                           >
                             <span className={`grid size-10 shrink-0 place-items-center rounded-full transition-colors ${on ? 'bg-brand text-white' : 'bg-[#f1f1f4] text-[#4f46e5]'}`}>
                               <Icon size={19} stroke={1.8} aria-hidden="true" />
@@ -194,6 +191,19 @@ export default function WhatsIncluded() {
                               <span className="mt-0.5 block text-xs tracking-[0.12em] text-[#9a9aa8]">{String(i + 1).padStart(2, '0')}</span>
                             </span>
                           </button>
+                          <AnimatePresence initial={false}>
+                            {on && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.3 }}
+                                className="overflow-hidden"
+                              >
+                                <p className="px-4 pb-5 pl-[4.25rem] text-sm leading-relaxed text-[#5b5d6e]">{desc}</p>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
                         </li>
                       )
                     })}
