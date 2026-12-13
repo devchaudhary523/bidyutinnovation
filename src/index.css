@@ -154,3 +154,22 @@ body {
   .marquee-track { animation: none; }
   .marquee-track ul[aria-hidden] { display: none; }
 }
+
+/* Vertical logo columns: one drifts down, the next up */
+.vmarquee-track {
+  animation: vmarquee 40s linear infinite;
+}
+
+.vmarquee:hover .vmarquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes vmarquee {
+  to { transform: translateY(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vmarquee { overflow-y: auto; }
+  .vmarquee-track { animation: none; }
+  .vmarquee-track ul[aria-hidden] { display: none; }
+}

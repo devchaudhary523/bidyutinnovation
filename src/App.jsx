@@ -11,6 +11,8 @@ import FeatureSection from './components/education/FeatureSection'
 import { SCHOOL_SECTIONS } from './components/education/schoolSections'
 import StudentProjects from './components/education/StudentProjects'
 import LmsFlow from './components/education/LmsFlow'
+import SchoolsTrust from './components/education/SchoolsTrust'
+import SchoolCta from './components/education/SchoolCta'
 import Testimonials from './components/education/Testimonials'
 import AiBrain from './components/AiBrain'
 import Education from './components/Education'
@@ -49,6 +51,11 @@ function App() {
           ))}
           <StudentProjects />
           <Testimonials />
+          <div aria-hidden="true" className="bg-white px-5 sm:px-10 lg:px-16">
+            <div className="mx-auto h-px max-w-[80rem] bg-linear-to-r from-transparent via-[#d4d4e0] to-transparent" />
+          </div>
+          <SchoolsTrust />
+          <SchoolCta />
         </main>
         <Footer />
       </>
