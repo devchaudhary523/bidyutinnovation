@@ -1,7 +1,9 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
+import { IconArrowRight, IconArticle, IconBooks, IconBuildingFactory2, IconDeviceLaptop, IconPresentation, IconRobot, IconTrophy } from '@tabler/icons-react'
 import { LINKS, SITE } from '../links'
 import { useIntro, useRevealed } from '../splash'
+import Aurora from './Aurora'
 import ScrollBend from './ScrollBend'
 
 const caps = 'text-[11px] font-semibold tracking-[0.18em] uppercase'
@@ -10,6 +12,55 @@ const reveal = {
   animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
   exit: { opacity: 0, y: -6, filter: 'blur(8px)' },
   transition: { duration: 0.3 },
+}
+
+const MEGA_ICONS = { robot: IconRobot, tools: IconBuildingFactory2, books: IconBooks, teacher: IconPresentation, lms: IconDeviceLaptop, trophy: IconTrophy, blog: IconArticle }
+
+// The icon + title + description options and the "view all" strip, shared by the desktop panel and the mobile menu.
+function MegaList({ mega, className }) {
+  return (
+    <ul className={className}>
+      {mega.items.map(({ label, desc, icon, href }) => {
+        const Icon = MEGA_ICONS[icon]
+        return (
+          <li key={href}>
+            <a href={href} className="group/item flex items-start gap-4 rounded-[10px] outline-offset-4">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-white transition-colors group-hover/item:bg-brand-dark">
+                <Icon size={20} stroke={1.8} aria-hidden="true" />
+              </span>
+              <span className="block">
+                <span className="block text-base font-medium text-[#111] normal-case transition-colors group-hover/item:text-brand">{label}</span>
+                <span className="mt-1 block text-sm leading-snug font-normal tracking-normal text-[#6b6b7b] normal-case">{desc}</span>
+              </span>
+            </a>
+          </li>
+        )
+      })}
+      {/* Fills the rest of the last row: a dark strip with the hero's drifting light. */}
+      <li className="relative col-span-full flex items-center justify-between gap-6 lg:col-span-2 overflow-hidden rounded-[10px] bg-night px-6 py-4 text-cream">
+        <Aurora />
+        <span className="relative text-base font-medium">{mega.all.label}</span>
+        <a href={mega.all.href} className="relative inline-flex items-center gap-2 rounded-[4px] bg-white px-6 py-3 text-[11px] font-semibold tracking-[0.18em] text-[#111] uppercase transition-colors hover:bg-cream">
+          View
+          <IconArrowRight size={14} stroke={2.2} aria-hidden="true" />
+        </a>
+      </li>
+    </ul>
+  )
+}
+
+// The wide Education dropdown: a heading, a grid of icon + title + description, and a footer strip.
+function MegaMenu({ mega }) {
+  return (
+    <motion.div {...reveal} className="absolute top-full left-1/2 w-[min(72rem,calc(100vw-2.5rem))] -translate-x-1/2 pt-6">
+      <div className="overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-xl shadow-black/10">
+        <div className="px-10 py-8">
+          <p className="text-[11px] font-semibold tracking-[0.18em] text-[#6b6b7b] uppercase">{mega.heading}</p>
+          <MegaList mega={mega} className="mt-6 grid grid-cols-3 gap-x-10 gap-y-9" />
+        </div>
+      </div>
+    </motion.div>
+  )
 }
 
 function Plus({ open }) {
@@ -99,10 +150,10 @@ export default function Navbar() {
         </a>
 
         <nav aria-label="Main" className="absolute top-0 right-(--end) left-(--end) hidden h-(--mid) items-center justify-center gap-[clamp(1rem,3vw,3rem)] lg:flex">
-          {LINKS.map(({ label, href, children }, i) => (
+          {LINKS.map(({ label, href, children, mega }, i) => (
             <div
               key={label}
-              className="pointer-events-auto relative flex h-full items-center"
+              className={`pointer-events-auto flex h-full items-center ${mega ? '' : 'relative'}`}
               onPointerEnter={(e) => e.pointerType === 'mouse' && setMenu(children ? label : null)}
               onPointerLeave={(e) => e.pointerType === 'mouse' && setMenu(null)}
               onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(null)}
@@ -113,7 +164,8 @@ export default function Navbar() {
                 </motion.span>
               </a>
               <AnimatePresence>
-                {children && menu === label && (
+                {mega && menu === label && <MegaMenu mega={mega} />}
+                {!mega && children && menu === label && (
                   <motion.div {...reveal} className="absolute top-full left-1/2 -ml-28 pt-1">
                     <ul className="w-56 rounded-[4px] border border-black/10 bg-white p-2 text-sm shadow-xl shadow-black/10">
                       {children.map((child) => (
@@ -141,14 +193,16 @@ export default function Navbar() {
         <AnimatePresence>
           {mobileOpen && (
             <motion.nav {...reveal} id="mobile-menu" aria-label="Main" className="pointer-events-auto absolute inset-x-3 top-full mt-2 max-h-[calc(100svh-5rem)] overflow-y-auto rounded-[4px] border border-black/10 bg-white p-2 shadow-xl shadow-black/10 lg:hidden">
-              {LINKS.map(({ label, href, children }) =>
+              {LINKS.map(({ label, href, children, mega }) =>
                 children ? (
                   <div key={label}>
                     <button type="button" aria-expanded={section === label} onClick={() => setSection(section === label ? null : label)} className={`flex w-full cursor-pointer items-center justify-between px-3 py-3.5 ${caps}`}>
                       {label}
                       <Plus open={section === label} />
                     </button>
+                    {section === label && mega && <MegaList mega={mega} className="grid gap-5 px-3 pt-2 pb-4 sm:grid-cols-2" />}
                     {section === label &&
+                      !mega &&
                       children.map((child) => (
                         <a key={child.href} href={child.href} className="block px-6 py-2 text-sm text-[#555]">
                           {child.label}
