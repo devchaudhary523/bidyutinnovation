@@ -9,7 +9,7 @@ import CurriculumAlignment from './components/education/CurriculumAlignment'
 import CurriculumBooks from './components/education/CurriculumBooks'
 import CurriculumIncludes from './components/education/CurriculumIncludes'
 import GradeWise from './components/education/GradeWise'
-import GalleryGrid from './components/gallery/GalleryGrid'
+import GalleryShowcase from './components/gallery/GalleryShowcase'
 import PathwayStack from './components/education/PathwayStack'
 import { PATHWAY_ROLES } from './components/education/pathwayRoles'
 import CurriculumStats from './components/education/CurriculumStats'
@@ -176,9 +176,9 @@ function App() {
         <Navbar />
         <main>
           <PageHero
-            crumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]}
-            titleTop="Inspiring Gallery"
-            titleAccent="Innovation through tech."
+            crumbs={[{ label: 'Home', href: '/' }, { label: 'Inspiring Gallery' }]}
+            titleTop="Innovation"
+            titleAccent="through tech."
             text="For over 12 years, Bidyut Innovation has been at the forefront of transforming robotics education in India. We have empowered 45,000+ students and transformed 30+ schools with cutting-edge technology and hands-on learning experiences."
             primary="Explore the Archive"
             primaryHref="#archive"
@@ -188,7 +188,7 @@ function App() {
             poster="/education/lab.webp"
             videoLabel="A robotics and AI lab set up in a school classroom"
           />
-          <GalleryGrid />
+          <GalleryShowcase />
           <SchoolCta
             id="join-the-archive"
             title={
@@ -201,6 +201,7 @@ function App() {
             primary="Talk to Engineering"
             secondary="Schools & Education"
             centered
+            alignLeft
             backdrop="bg-[#f7f7f7]"
             fullWidth
           />

@@ -24,6 +24,8 @@ export default function SchoolCta({
   fullWidth = false,
   // No picture: the words are centred on the glow.
   centered = false,
+  // With `centered`: keep the picture-free panel but align the words to the left.
+  alignLeft = false,
   primary = 'Let’s Build Your Robotics Lab',
   secondary = 'Talk to Our Robotics Experts',
   image = '/education/cta-students.webp',
@@ -37,17 +39,17 @@ export default function SchoolCta({
           <Aurora />
 
           <div className={`relative grid items-center gap-8 ${centered ? '' : 'lg:grid-cols-[1.2fr_1fr] lg:gap-6'}`}>
-            <div className={centered ? 'mx-auto max-w-3xl text-center' : 'lg:py-20'}>
+            <div className={centered ? (alignLeft ? 'max-w-3xl text-left' : 'mx-auto max-w-3xl text-center') : 'lg:py-20'}>
             <motion.h2
               {...blurInView}
               className="text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.1] font-medium tracking-tight text-balance"
             >
               {title}
             </motion.h2>
-            <motion.p {...blurInView} custom={0.15} className={`mt-6 text-base leading-relaxed text-cream/75 sm:text-lg ${centered ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
+            <motion.p {...blurInView} custom={0.15} className={`mt-6 text-base leading-relaxed text-cream/75 sm:text-lg ${centered ? (alignLeft ? 'max-w-2xl' : 'mx-auto max-w-2xl') : 'max-w-xl'}`}>
               {text}
             </motion.p>
-            <motion.div {...blurInView} custom={0.3} className={`mt-10 flex flex-wrap items-center gap-3 ${centered ? 'justify-center' : ''}`}>
+            <motion.div {...blurInView} custom={0.3} className={`mt-10 flex flex-wrap items-center gap-3 ${centered && !alignLeft ? 'justify-center' : ''}`}>
               <a href={href} className={`${button} bg-brand text-white hover:bg-brand-dark`}>
                 {primary}
                 <IconArrowRight size={16} stroke={2} aria-hidden="true" />
