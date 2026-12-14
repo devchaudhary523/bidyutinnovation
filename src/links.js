@@ -45,6 +45,7 @@ export const LINKS = [
     ],
   },
   { label: 'Gallery', href: `${SITE}/gallery` },
+  { label: 'LMS', href: '/education/lms' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
 ]
@@ -82,6 +83,7 @@ export const FOOTER_COLUMNS = [
       { label: 'About Us', href: '/about' },
       { label: 'Our Projects', href: `${SITE}/schools#projects` },
       { label: 'Gallery', href: `${SITE}/gallery` },
+  { label: 'LMS', href: '/education/lms' },
       { label: 'Careers', href: `mailto:${EMAIL}?subject=Careers` },
       { label: 'Contact Us', href: `${SITE}/contact` },
     ],
