@@ -5,6 +5,12 @@ import CoreValues from './components/about/CoreValues'
 import ContactForm from './components/about/ContactForm'
 import BlogPage from './components/blog/BlogPage'
 import EducationHero from './components/education/EducationHero'
+import CurriculumAlignment from './components/education/CurriculumAlignment'
+import CurriculumBooks from './components/education/CurriculumBooks'
+import CurriculumIncludes from './components/education/CurriculumIncludes'
+import GradeWise from './components/education/GradeWise'
+import PathwayStack from './components/education/PathwayStack'
+import { PATHWAY_ROLES } from './components/education/pathwayRoles'
 import CurriculumStats from './components/education/CurriculumStats'
 import EducationStats from './components/education/EducationStats'
 import StreamSection from './components/education/StreamSection'
@@ -29,6 +35,7 @@ import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Footer from './components/footer/Footer'
 import Hero from './components/Hero'
+import { SITE } from './links'
 import Navbar from './components/Navbar'
 import Offices from './components/Offices'
 import Partners from './components/Partners'
@@ -181,6 +188,68 @@ function App() {
             videoLabel="Students building a pneumatics project in a school robotics lab"
           />
           <CurriculumStats />
+          <LmsFlow
+            id="curriculum-pathway"
+            pill="Curriculum introduction"
+            title={
+              <>
+                A Complete Learning Pathway from
+                <span className="block bg-linear-to-r from-[#7c3aed] to-[#4f46e5] bg-clip-text text-transparent">Foundational to Advanced Technologies</span>
+              </>
+            }
+            text="Our progressive curriculum introduces students to technology through age-appropriate learning experiences, beginning with foundational exploration and gradually advancing towards Robotics, Artificial Intelligence, Programming, Mechatronics, Automation, and emerging technologies. Each learning stage combines structured lessons, practical projects, creative challenges, and assessments to encourage meaningful learning and real-world application."
+            roles={PATHWAY_ROLES}
+            panelTitle="Learning Pathway"
+            body={(role) => <PathwayStack role={role} />}
+            showCards={false}
+            compactTitle
+            buttons={false}
+          />
+          <GradeWise />
+          <CurriculumIncludes />
+          <CurriculumBooks />
+          <CurriculumAlignment />
+          <StudentProjects
+            id="student-projects"
+            stacked
+            title={
+              <>
+                From Classroom Concepts to{' '}
+                <span className="block bg-linear-to-r from-[#a78bfa] to-[#818cf8] bg-clip-text text-transparent">Real-World Innovation</span>
+              </>
+            }
+            text="Students explore Robotics, AI, and STREAM concepts by designing, assembling, programming, testing, and improving practical models that connect classroom knowledge with real-world applications."
+            cta={{ label: 'Explore Student Projects', href: `${SITE}/schools#projects` }}
+          />
+          <FeatureSection
+            id="teacher-implementation"
+            label="Teacher training & implementation"
+            titleTop="Empowering Educators to"
+            titleAccent="Deliver Future-Ready Learning"
+            paragraphs={['Bidyut Innovation supports teachers through practical training, project demonstrations, structured lesson planning, curriculum orientation, and ongoing academic guidance. Our implementation approach helps schools deliver Robotics, AI, and STREAM learning experiences.']}
+            featuresTitle={null}
+            features={['Practical, hands-on training', 'Project demonstrations', 'Structured lesson planning', 'Curriculum orientation', 'Ongoing academic guidance']}
+            cta="Explore Teacher Training & Support"
+            ctaHref="/education/teacher-training"
+            image="/education/teachers.webp"
+            alt="Two teachers assembling a robotics project during Bidyut teacher training"
+            flip
+          />
+          <SchoolCta
+            id="build-your-curriculum"
+            title={
+              <>
+                Let’s Build a Future&#8209;Ready <span className="text-[#a5a0ff]">Curriculum for Your School.</span>
+              </>
+            }
+            text="Every school has unique academic goals. Our tailored, results-driven curriculum solutions integrate Robotics, Artificial Intelligence, Coding, Computer Education, and STREAM learning into a structured educational pathway from Kindergarten to Grade 12. Supported by hands-on projects, teacher training, digital learning resources, and ongoing implementation assistance, our approach helps schools create engaging and future-ready learning experiences."
+            href="/about#contact"
+            primary="Let’s Build Your Robotics Lab"
+            secondary="Talk to Our Robotics Experts"
+            centered
+            backdrop="bg-[#f7f7f7]"
+            fullWidth
+          />
         </main>
         <Footer />
       </>

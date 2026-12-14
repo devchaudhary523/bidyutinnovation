@@ -7,7 +7,7 @@ import { SITE } from '../../links'
 const AUTOPLAY_MS = 3600
 
 // Sample figures for the mock dashboard: they illustrate the screens, they are not real school data.
-const ROLES = [
+const LMS_ROLES = [
   {
     name: 'Digital Lessons & Learning Resources',
     desc: 'Structured educational content supporting grade-wise learning objectives.',
@@ -53,7 +53,7 @@ const lineFor = (i) => {
   return `M${x} 0 V44 Q${x} 62 ${x + 18 * dir} 62 H${end} Q600 62 600 80 V${LINE_H}`
 }
 
-function Mockup({ role, idx }) {
+function Mockup({ role, title, body }) {
   return (
     <div className="relative mx-auto w-full max-w-[46rem] overflow-hidden rounded-[14px] border border-white/20 bg-white/[0.08] shadow-[0_30px_80px_-20px_rgba(10,6,40,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-white/[0.12] to-transparent" />
@@ -64,7 +64,7 @@ function Mockup({ role, idx }) {
           <i className="size-2.5 rounded-full bg-white/25" />
           <i className="size-2.5 rounded-full bg-white/25" />
         </span>
-        <span className="text-xs font-medium tracking-wide text-white/80">Bidyut LMS</span>
+        <span className="text-xs font-medium tracking-wide text-white/80">{title}</span>
         <AnimatePresence mode="wait">
           <motion.span
             key={role.view}
@@ -90,6 +90,9 @@ function Mockup({ role, idx }) {
         </div>
 
         <div className="min-w-0 flex-1 p-4 sm:p-5">
+          {body ? (
+            body(role)
+          ) : (
           <AnimatePresence mode="wait">
             <motion.div
               key={role.name}
@@ -126,9 +129,10 @@ function Mockup({ role, idx }) {
               </ul>
             </motion.div>
           </AnimatePresence>
+          )}
         </div>
       </div>
-      <span className="sr-only">Showing the {ROLES[idx].view.toLowerCase()}</span>
+      <span className="sr-only">Showing the {role.view.toLowerCase()}</span>
     </div>
   )
 }
@@ -143,6 +147,12 @@ export default function LmsFlow({
       <span className="bg-linear-to-r from-[#7c3aed] to-[#4f46e5] bg-clip-text text-transparent">robotics &amp; AI.</span>
     </>
   ),
+  text = 'Bidyut Innovation’s Learning Management System supports structured Robotics, AI, Coding, and STREAM Education through accessible digital learning resources. The platform helps educators deliver consistent learning experiences while providing students with resources that support classroom instruction and hands-on projects.',
+  roles = LMS_ROLES,
+  panelTitle = 'Bidyut LMS',
+  body,
+  showCards = true,
+  compactTitle = false,
   buttons = true,
   showDesc = false,
 }) {
@@ -152,24 +162,22 @@ export default function LmsFlow({
 
   useEffect(() => {
     if (paused || reduced) return
-    const id = setTimeout(() => setActive((a) => (a + 1) % ROLES.length), AUTOPLAY_MS)
+    const id = setTimeout(() => setActive((a) => (a + 1) % roles.length), AUTOPLAY_MS)
     return () => clearTimeout(id)
-  }, [active, paused, reduced])
+  }, [active, paused, reduced, roles.length])
 
   return (
     <MotionConfig reducedMotion="user">
       <section id={id} className="bg-white px-5 py-20 text-[#111] sm:px-10 lg:px-16 lg:py-28">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className={`mx-auto text-center ${compactTitle ? 'max-w-5xl' : 'max-w-3xl'}`}>
           <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
             {pill}
           </motion.p>
-          <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05] font-medium tracking-tight text-balance">
+          <motion.h2 {...blurInView} custom={0.15} className={`mt-5 font-medium tracking-tight text-balance ${compactTitle ? 'text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.1]' : 'text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05]'}`}>
             {title}
           </motion.h2>
           <motion.p {...blurInView} custom={0.3} className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#5b5d6e]">
-            Bidyut Innovation’s Learning Management System supports structured Robotics, AI, Coding, and STREAM Education through
-            accessible digital learning resources. The platform helps educators deliver consistent learning experiences while providing
-            students with resources that support classroom instruction and hands-on projects.
+            {text}
           </motion.p>
           {buttons && (
           <motion.div {...blurInView} custom={0.45} className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -196,8 +204,9 @@ export default function LmsFlow({
             style={{ background: 'radial-gradient(60% 55% at 12% 100%, rgb(79 70 229 / 0.28), transparent 70%), radial-gradient(45% 40% at 50% 38%, rgb(255 255 255 / 0.05), transparent 70%)' }}
           />
 
+          {showCards && (
           <ul className="relative mx-auto grid max-w-[62rem] gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-            {ROLES.map((r, i) => {
+            {roles.map((r, i) => {
               const on = i === active
               return (
                 <li key={r.name}>
@@ -222,9 +231,11 @@ export default function LmsFlow({
               )
             })}
           </ul>
+          )}
 
+          {showCards && (
           <svg aria-hidden="true" viewBox={`0 0 1200 ${LINE_H}`} preserveAspectRatio="none" className="relative mx-auto hidden w-full max-w-[62rem] lg:block" style={{ height: LINE_H }}>
-            {ROLES.map((r, i) => {
+            {roles.map((r, i) => {
               const on = i === active
               return (
                 <g key={r.name}>
@@ -238,9 +249,10 @@ export default function LmsFlow({
               )
             })}
           </svg>
+          )}
 
-          <div className="relative mt-8 lg:mt-0">
-            <Mockup role={ROLES[active]} idx={active} />
+          <div className={`relative ${showCards ? 'mt-8 lg:mt-0' : ''}`}>
+            <Mockup role={roles[active]} title={panelTitle} body={body} />
           </div>
         </motion.div>
       </section>

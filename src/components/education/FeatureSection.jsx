@@ -13,8 +13,12 @@ export default function FeatureSection({ id, num, label, titleTop, titleAccent, 
         <div className="grid gap-4 lg:grid-cols-2">
           <div className={`flex min-w-0 flex-col justify-center rounded-[20px] bg-white p-5 sm:p-8 lg:p-10 ${flip ? 'lg:order-2' : ''}`}>
             <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
-              <span className="text-[#4f46e5]">{num}</span>
-              <span aria-hidden="true" className="h-3 w-px bg-[#d4d4e0]" />
+              {num && (
+                <>
+                  <span className="text-[#4f46e5]">{num}</span>
+                  <span aria-hidden="true" className="h-3 w-px bg-[#d4d4e0]" />
+                </>
+              )}
               {label}
             </motion.p>
             <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(1.75rem,2.5vw,2.25rem)] leading-tight font-medium text-balance">
@@ -29,8 +33,8 @@ export default function FeatureSection({ id, num, label, titleTop, titleAccent, 
             </motion.div>
 
             <motion.div {...blurInView} custom={0.45}>
-              <h3 className="mt-9 text-xl font-medium">{featuresTitle}</h3>
-              <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {featuresTitle && <h3 className="mt-9 text-xl font-medium">{featuresTitle}</h3>}
+              <ul className={`${featuresTitle ? 'mt-5' : 'mt-8'} grid gap-x-8 gap-y-4 sm:grid-cols-2`}>
                 {features.map((f) => (
                   <li key={f} className="flex items-start gap-3 text-[0.95rem] leading-snug text-[#3a3b4a]">
                     <IconCircleCheck size={20} stroke={1.75} className="mt-0.5 shrink-0 text-[#4f46e5]" />

@@ -42,27 +42,50 @@ const PROJECTS = [
   },
 ]
 
-export default function StudentProjects() {
-  return (
-    <MotionConfig reducedMotion="user">
-      <section id="project-showcase" className="relative overflow-hidden bg-night py-20 text-cream lg:py-28">
-        <Aurora />
-        <div className="relative mx-auto grid max-w-[80rem] gap-8 px-5 sm:px-10 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:px-16">
+// The wording and the button can be changed per page; the defaults are the Education page's.
+export default function StudentProjects({
+  id = 'project-showcase',
+  title = (
+    <>
+      From Classroom Learning to{' '}
+      <span className="block bg-linear-to-r from-[#a78bfa] to-[#818cf8] bg-clip-text text-transparent">Real-World Innovation</span>
+    </>
+  ),
+  text = 'Discover how students apply Robotics, AI, Engineering, and Coding concepts to create working models and practical technology solutions. Our hands-on learning approach encourages students to design, assemble, program, test, and improve their projects while developing technical confidence and problem-solving abilities.',
+  cta,
+  // Stacks the text under the heading (and the button under the text), all above the photos.
+  stacked = false,
+}) {
+  const head = (
+    <div className="relative">
+        <div className={`relative mx-auto grid max-w-[80rem] gap-8 px-5 sm:px-10 lg:px-16 ${stacked ? '' : 'lg:grid-cols-[1.15fr_1fr] lg:items-start'}`}>
           <div>
             <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium tracking-normal text-white normal-case backdrop-blur-sm">
               Student Projects
             </motion.p>
             <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(1.75rem,2.9vw,2.5rem)] leading-tight font-medium text-balance">
-              From Classroom Learning to{' '}
-              <span className="block bg-linear-to-r from-[#a78bfa] to-[#818cf8] bg-clip-text text-transparent">Real-World Innovation</span>
+              {title}
             </motion.h2>
           </div>
-          <motion.p {...blurInView} custom={0.3} className="text-base leading-relaxed text-cream/70 lg:max-w-xl lg:justify-self-end">
-            Discover how students apply Robotics, AI, Engineering, and Coding concepts to create working models and practical technology
-            solutions. Our hands-on learning approach encourages students to design, assemble, program, test, and improve their projects while
-            developing technical confidence and problem-solving abilities.
+          <motion.p {...blurInView} custom={0.3} className={`text-base leading-relaxed text-cream/70 ${stacked ? 'max-w-2xl' : 'lg:max-w-xl lg:justify-self-end'}`}>
+            {text}
           </motion.p>
         </div>
+        {cta && (
+          <motion.div {...blurInView} custom={0.2} className="relative mx-auto mt-10 flex max-w-[80rem] px-5 sm:px-10 lg:px-16">
+            <a href={cta.href} className="rounded-[4px] bg-brand px-6 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:bg-brand-dark">
+              {cta.label}
+            </a>
+          </motion.div>
+        )}
+    </div>
+  )
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <section id={id} className="relative overflow-hidden bg-night py-20 text-cream lg:py-28">
+        <Aurora />
+        {head}
 
         {/* the ticker, as in the hero: it loops on its own and stops while the pointer is over it */}
         <motion.div {...blurInView} custom={0.4} className="marquee relative mt-12 overflow-hidden lg:mt-14">
@@ -88,6 +111,7 @@ export default function StudentProjects() {
             ))}
           </div>
         </motion.div>
+
       </section>
     </MotionConfig>
   )
