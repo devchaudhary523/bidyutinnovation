@@ -10,6 +10,7 @@ const AUTOPLAY_MS = 3600
 const ROLES = [
   {
     name: 'Digital Lessons & Learning Resources',
+    desc: 'Structured educational content supporting grade-wise learning objectives.',
     Icon: IconBook2,
     view: 'Lessons',
     stats: [['Lessons', '48'], ['Units', '12'], ['Completed', '72%']],
@@ -17,6 +18,7 @@ const ROLES = [
   },
   {
     name: 'Project Demonstrations & Video Tutorials',
+    desc: 'Step-by-step project guidance and supporting digital resources.',
     Icon: IconVideo,
     view: 'Projects',
     stats: [['Videos', '36'], ['Projects', '14'], ['Watched', '64%']],
@@ -24,6 +26,7 @@ const ROLES = [
   },
   {
     name: 'Assessments & Learning Activities',
+    desc: 'Quizzes, worksheets, and activities to reinforce concepts.',
     Icon: IconClipboardCheck,
     view: 'Assessments',
     stats: [['Quizzes', '18'], ['Worksheets', '24'], ['Avg score', '82%']],
@@ -31,6 +34,7 @@ const ROLES = [
   },
   {
     name: 'Teacher Resources & Academic Support',
+    desc: 'Resources supporting lesson planning and curriculum implementation.',
     Icon: IconChalkboard,
     view: 'Teacher',
     stats: [['Lesson plans', '30'], ['Guides', '12'], ['Resources', '55']],
@@ -129,7 +133,19 @@ function Mockup({ role, idx }) {
   )
 }
 
-export default function LmsFlow() {
+// The wording above the panel can be changed per page; the defaults are the Education page's.
+export default function LmsFlow({
+  id = 'lms',
+  pill = 'Innovation LMS',
+  title = (
+    <>
+      Innovative learning with{' '}
+      <span className="bg-linear-to-r from-[#7c3aed] to-[#4f46e5] bg-clip-text text-transparent">robotics &amp; AI.</span>
+    </>
+  ),
+  buttons = true,
+  showDesc = false,
+}) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -142,20 +158,20 @@ export default function LmsFlow() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="lms" className="bg-white px-5 py-20 text-[#111] sm:px-10 lg:px-16 lg:py-28">
+      <section id={id} className="bg-white px-5 py-20 text-[#111] sm:px-10 lg:px-16 lg:py-28">
         <div className="mx-auto max-w-3xl text-center">
           <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
-            Innovation LMS
+            {pill}
           </motion.p>
           <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05] font-medium tracking-tight text-balance">
-            Innovative learning with{' '}
-            <span className="bg-linear-to-r from-[#7c3aed] to-[#4f46e5] bg-clip-text text-transparent">robotics &amp; AI.</span>
+            {title}
           </motion.h2>
           <motion.p {...blurInView} custom={0.3} className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#5b5d6e]">
             Bidyut Innovation’s Learning Management System supports structured Robotics, AI, Coding, and STREAM Education through
             accessible digital learning resources. The platform helps educators deliver consistent learning experiences while providing
             students with resources that support classroom instruction and hands-on projects.
           </motion.p>
+          {buttons && (
           <motion.div {...blurInView} custom={0.45} className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href={`${SITE}/lms`} className="rounded-[4px] border border-[#d9d9e4] bg-white px-6 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-[#111] uppercase transition-colors hover:border-[#4f46e5] hover:text-[#4f46e5]">
               Explore Our Learning Platform
@@ -164,6 +180,7 @@ export default function LmsFlow() {
               Login to LMS
             </a>
           </motion.div>
+          )}
         </div>
 
         <motion.div
@@ -199,6 +216,7 @@ export default function LmsFlow() {
                       <r.Icon size={24} stroke={1.6} />
                     </span>
                     <span className="block text-[0.95rem] leading-snug font-medium text-white">{r.name}</span>
+                    {showDesc && <span className="block text-[13px] leading-relaxed text-white/60">{r.desc}</span>}
                   </button>
                 </li>
               )

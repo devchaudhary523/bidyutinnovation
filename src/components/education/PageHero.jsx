@@ -31,6 +31,9 @@ export default function PageHero({
   video: videoSrc = ROBOTICS_LAB.video,
   poster = ROBOTICS_LAB.poster,
   videoLabel = ROBOTICS_LAB.videoLabel,
+  image,
+  primaryHref = '/about#contact',
+  secondaryHref = '/about#contact',
   primary = 'Let’s Build Your Robotics Lab',
   secondary = 'Talk to Our Robotics Experts',
 }) {
@@ -78,10 +81,10 @@ export default function PageHero({
             {text}
           </motion.p>
           <motion.div {...blurIn} custom={0.4} className="flex flex-wrap justify-center gap-3">
-            <a href="/about#contact" className={`bg-brand text-white hover:bg-brand-dark ${BUTTON}`}>
+            <a href={primaryHref} className={`bg-brand text-white hover:bg-brand-dark ${BUTTON}`}>
               {primary}
             </a>
-            <a href="/about#contact" className={`border border-[#4f46e5] text-[#4f46e5] hover:bg-[#4f46e5]/8 ${BUTTON}`}>
+            <a href={secondaryHref} className={`border border-[#4f46e5] text-[#4f46e5] hover:bg-[#4f46e5]/8 ${BUTTON}`}>
               {secondary}
             </a>
           </motion.div>
@@ -107,6 +110,11 @@ export default function PageHero({
           </div>
         </motion.div>
 
+        {image ? (
+          <motion.div {...blurIn} custom={0.6} className="mx-auto mt-12 max-w-4xl lg:mt-14">
+            <img src={image} alt={videoLabel} width="1774" height="887" className="block w-full drop-shadow-[0_30px_40px_rgba(79,70,229,0.18)]" />
+          </motion.div>
+        ) : (
         <motion.div {...blurIn} custom={0.6} className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-[20px] border border-[#e6e6ee] lg:mt-14">
           <video
             ref={video}
@@ -120,6 +128,7 @@ export default function PageHero({
             className="block aspect-video w-full bg-[#f1f1f4] object-cover"
           />
         </motion.div>
+        )}
       </section>
     </MotionConfig>
   )

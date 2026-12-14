@@ -20,6 +20,7 @@ import SchoolCta from './components/education/SchoolCta'
 import Testimonials from './components/education/Testimonials'
 import ProgramsList from './components/education/ProgramsList'
 import PageHero from './components/education/PageHero'
+import LmsAccess from './components/education/LmsAccess'
 import ApproachTimeline from './components/education/ApproachTimeline'
 import TeacherConfidence from './components/education/TeacherConfidence'
 import TrainingApproach from './components/education/TrainingApproach'
@@ -102,6 +103,57 @@ function App() {
             image="/education/cta-teacher.webp"
             alt="A student and a teacher building a four-wheeled robot together"
             size={[1200, 638]}
+          />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
+  if (path === '/education/lms') {
+    return (
+      <>
+        <Navbar />
+        <main>
+          <PageHero
+            crumbs={[{ label: 'Home', href: '/' }, { label: 'Education Solutions', href: '/education/solutions' }, { label: 'Digital Learning (LMS)' }]}
+            titleTop="Learning that runs on"
+            titleAccent="the same rails."
+            text="Bidyut Innovation’s Learning Management System supports structured Robotics, AI, Coding, and STREAM Education through accessible digital learning resources. The platform helps educators deliver consistent learning experiences while providing students with resources that support classroom instruction and hands-on projects."
+            primary="Continue to LMS Login"
+            primaryHref="https://lms.bidyutinnovation.com"
+            secondary="Ask About LMS Access"
+            ticker={['Digital Lessons & Learning Resources', 'Project Demonstrations & Video Tutorials', 'Assessments & Learning Activities', 'Teacher Resources & Academic Support']}
+            image="/education/lms-laptop.webp"
+            videoLabel="The Bidyut LMS on a laptop"
+          />
+          <LmsFlow
+            id="inside-the-platform"
+            pill="Inside the platform"
+            title={
+              <>
+                Built around{' '}
+                <span className="bg-linear-to-r from-[#7c3aed] to-[#4f46e5] bg-clip-text text-transparent">the lab.</span>
+              </>
+            }
+            buttons={false}
+            showDesc
+          />
+          <LmsAccess />
+          <SchoolCta
+            id="lms-access-help"
+            title={
+              <>
+                No access yet? Ask about <span className="text-[#a5a0ff]">LMS access for your school.</span>
+              </>
+            }
+            text="Access is issued to schools as part of a lab deployment. Talk to our team about bringing Innovation LMS to your classrooms."
+            href="/about#contact"
+            primary="Ask About LMS Access"
+            secondary="Talk to Our Experts"
+            centered
+            backdrop="bg-[#f7f7f7]"
+            fullWidth
           />
         </main>
         <Footer />

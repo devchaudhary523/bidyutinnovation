@@ -47,7 +47,7 @@ const PROGRAMMES = [
     num: '05',
     title: 'Digital Learning (LMS)',
     desc: 'A structured digital learning platform offering educational resources, project demonstrations, video tutorials, worksheets, and assessments to support classroom learning.',
-    href: `${SITE}/lms`,
+    href: '/education/lms',
     Icon: IconDeviceLaptop,
     image: '/education/classroom.webp',
     alt: 'Students using tablets in a classroom',

@@ -24,6 +24,8 @@ export default function SchoolCta({
   fullWidth = false,
   // No picture: the words are centred on the glow.
   centered = false,
+  primary = 'Let’s Build Your Robotics Lab',
+  secondary = 'Talk to Our Robotics Experts',
   image = '/education/cta-students.webp',
   alt = 'A student and a humanoid robot building a four-wheeled robot together',
   size = [1200, 800],
@@ -47,11 +49,11 @@ export default function SchoolCta({
             </motion.p>
             <motion.div {...blurInView} custom={0.3} className={`mt-10 flex flex-wrap items-center gap-3 ${centered ? 'justify-center' : ''}`}>
               <a href={href} className={`${button} bg-brand text-white hover:bg-brand-dark`}>
-                Let’s Build Your Robotics Lab
+                {primary}
                 <IconArrowRight size={16} stroke={2} aria-hidden="true" />
               </a>
               <a href={href} className={`${button} bg-white text-[#111] hover:bg-cream`}>
-                Talk to Our Robotics Experts
+                {secondary}
               </a>
             </motion.div>
             </div>
