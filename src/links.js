@@ -44,7 +44,7 @@ export const LINKS = [
       { label: 'Blog', href: `${SITE}/robotics/blog` },
     ],
   },
-  { label: 'Gallery', href: `${SITE}/gallery` },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'LMS', href: '/education/lms' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
@@ -82,7 +82,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: 'About Us', href: '/about' },
       { label: 'Our Projects', href: `${SITE}/schools#projects` },
-      { label: 'Gallery', href: `${SITE}/gallery` },
+      { label: 'Gallery', href: '/gallery' },
   { label: 'LMS', href: '/education/lms' },
       { label: 'Careers', href: `mailto:${EMAIL}?subject=Careers` },
       { label: 'Contact Us', href: `${SITE}/contact` },

@@ -3,6 +3,7 @@
   "rewrites": [
     { "source": "/about/:path*", "destination": "/index.html" },
     { "source": "/blog/:path*", "destination": "/index.html" },
-    { "source": "/education/:path*", "destination": "/index.html" }
+    { "source": "/education/:path*", "destination": "/index.html" },
+    { "source": "/gallery", "destination": "/index.html" }
   ]
 }

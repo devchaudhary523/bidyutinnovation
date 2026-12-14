@@ -9,6 +9,7 @@ import CurriculumAlignment from './components/education/CurriculumAlignment'
 import CurriculumBooks from './components/education/CurriculumBooks'
 import CurriculumIncludes from './components/education/CurriculumIncludes'
 import GradeWise from './components/education/GradeWise'
+import GalleryGrid from './components/gallery/GalleryGrid'
 import PathwayStack from './components/education/PathwayStack'
 import { PATHWAY_ROLES } from './components/education/pathwayRoles'
 import CurriculumStats from './components/education/CurriculumStats'
@@ -159,6 +160,46 @@ function App() {
             href="/about#contact"
             primary="Ask About LMS Access"
             secondary="Talk to Our Experts"
+            centered
+            backdrop="bg-[#f7f7f7]"
+            fullWidth
+          />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
+  if (path === '/gallery') {
+    return (
+      <>
+        <Navbar />
+        <main>
+          <PageHero
+            crumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]}
+            titleTop="Inspiring Gallery"
+            titleAccent="Innovation through tech."
+            text="For over 12 years, Bidyut Innovation has been at the forefront of transforming robotics education in India. We have empowered 45,000+ students and transformed 30+ schools with cutting-edge technology and hands-on learning experiences."
+            primary="Explore the Archive"
+            primaryHref="#archive"
+            secondary="Talk to Engineering"
+            ticker={['45,000+ Students Empowered', '30+ Schools Transformed', '38 Photos in the Archive']}
+            video="/education/robotics-lab.mp4"
+            poster="/education/lab.webp"
+            videoLabel="A robotics and AI lab set up in a school classroom"
+          />
+          <GalleryGrid />
+          <SchoolCta
+            id="join-the-archive"
+            title={
+              <>
+                Want your school <span className="text-[#a5a0ff]">in this archive?</span>
+              </>
+            }
+            text="Every image here started as a conversation about a room, a timetable and a group of students."
+            href="/about#contact"
+            primary="Talk to Engineering"
+            secondary="Schools & Education"
             centered
             backdrop="bg-[#f7f7f7]"
             fullWidth
