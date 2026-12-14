@@ -19,7 +19,7 @@ const PROGRAMMES = [
     num: '02',
     title: 'STREAM Curriculum & Books',
     desc: 'Grade-wise Robotics, AI, Coding, and Computer Education resources designed to support NEP 2020 and NCF-aligned experiential and competency-based learning.',
-    href: `${SITE}/schools/curriculum`,
+    href: '/education/stream-curriculum',
     Icon: IconBooks,
     image: '/education/lab-gallery/students-pneumatics-project.webp',
     alt: 'Students working on a hands-on pneumatics project',

@@ -13,7 +13,7 @@ export const LINKS = [
       items: [
         { label: 'Robotics & AI Labs', desc: 'Complete lab solutions with robotic components, installation, and implementation support.', icon: 'robot', href: '/education/robotics-lab' },
         { label: 'Composite & Skill Labs', desc: 'Integrated learning spaces supporting practical education, vocational skills, and Kaushal Bodh.', icon: 'tools', href: `${SITE}/schools/programs#composite-skill-labs` },
-        { label: 'STREAM Curriculum & Books', desc: 'Grade-wise Robotics, AI, and Computer Education aligned with NEP 2020 and NCF.', icon: 'books', href: `${SITE}/schools/curriculum` },
+        { label: 'STREAM Curriculum & Books', desc: 'Grade-wise Robotics, AI, and Computer Education aligned with NEP 2020 and NCF.', icon: 'books', href: '/education/stream-curriculum' },
         { label: 'Teacher Training & Support', desc: 'Hands-on educator training, curriculum implementation, and ongoing academic support.', icon: 'teacher', href: '/education/teacher-training' },
         { label: 'Digital Learning (LMS)', desc: 'Digital lessons, project videos, assessments, and teacher resources.', icon: 'lms', href: '/education/lms' },
         { label: 'Competitions & Innovation', desc: 'Robotics competitions, student projects, exhibitions, and innovation challenges.', icon: 'trophy', href: `${SITE}/schools#projects` },
@@ -23,7 +23,7 @@ export const LINKS = [
     },
     children: [
       { label: 'Schools overview', href: `${SITE}/schools` },
-      { label: 'Curriculum', href: `${SITE}/schools/curriculum` },
+      { label: 'Curriculum', href: '/education/stream-curriculum' },
       { label: 'Robotics lab', href: '/education/robotics-lab' },
       { label: 'Composite skill labs', href: `${SITE}/schools/programs#composite-skill-labs` },
       { label: 'Teacher training', href: '/education/teacher-training' },
@@ -59,7 +59,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: 'Robotics & AI Labs', href: '/education/robotics-lab' },
       { label: 'Composite & Skill Labs', href: `${SITE}/schools/programs#composite-skill-labs` },
-      { label: 'STREAM Curriculum & Books', href: `${SITE}/schools/curriculum` },
+      { label: 'STREAM Curriculum & Books', href: '/education/stream-curriculum' },
       { label: 'Teacher Training', href: '/education/teacher-training' },
       { label: 'Digital Learning (LMS)', href: '/education/lms' },
       { label: 'Competitions & Innovation', href: `${SITE}/schools#projects` },

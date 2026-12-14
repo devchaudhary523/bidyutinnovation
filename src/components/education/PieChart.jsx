@@ -150,7 +150,7 @@ export default function PieChart({ active, setActive }) {
         .pie-fig .press.on .face { stroke:var(--live); }
         .pie-fig .press.on .detail { stroke:#ffffff; }
         .pie-fig .press.on .pie-icon { color:var(--live); }
-        .pie-fig svg:focus-visible { outline:1px dashed var(--line); outline-offset:-6px; }
+        .pie-fig svg, .pie-fig svg:focus, .pie-fig svg:focus-visible { outline:none; }
         @media (prefers-reduced-motion: reduce) { .pie-fig .pie-slice { transition:none; } }
       `}</style>
 
@@ -201,6 +201,20 @@ export default function PieChart({ active, setActive }) {
         {ahead.map((i) => (
           <Slice key={DISCIPLINES[i].name} i={i} on={i === active} down={i === down} onPress={choose} />
         ))}
+
+        {/* Invisible targets on each slice's resting footprint: pointing at one picks it. They stay put when a slice slides out, so the pick does not flicker. */}
+        <g transform={TOP(0, 0, H)}>
+          {DISCIPLINES.map((x, i) => (
+            <path
+              key={x.name}
+              d={sector(MIDS[i] - 30, MIDS[i] + 30, RI, RO)}
+              fill="transparent"
+              style={{ cursor: 'pointer' }}
+              onPointerEnter={() => i !== active && setActive(i)}
+              onClick={() => choose(i)}
+            />
+          ))}
+        </g>
       </svg>
 
       <p className="pointer-events-none absolute top-5 left-6 font-mono text-[13px] tracking-[0.14em] text-[#6b6d80] sm:top-6 sm:left-8">Fig 1</p>

@@ -5,6 +5,7 @@ import CoreValues from './components/about/CoreValues'
 import ContactForm from './components/about/ContactForm'
 import BlogPage from './components/blog/BlogPage'
 import EducationHero from './components/education/EducationHero'
+import CurriculumStats from './components/education/CurriculumStats'
 import EducationStats from './components/education/EducationStats'
 import StreamSection from './components/education/StreamSection'
 import FeatureSection from './components/education/FeatureSection'
@@ -155,6 +156,31 @@ function App() {
             backdrop="bg-[#f7f7f7]"
             fullWidth
           />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
+  if (path === '/education/stream-curriculum') {
+    return (
+      <>
+        <Navbar />
+        <main>
+          <PageHero
+            crumbs={[{ label: 'Home', href: '/' }, { label: 'Education Solutions', href: '/education/solutions' }, { label: 'STREAM Curriculum & Books' }]}
+            titleTop="Future-Ready Robotics, AI & STREAM"
+            titleAccent="Curriculum for KG–Grade 12"
+            text="Bidyut Innovation offers a comprehensive, grade-wise curriculum integrating Robotics, Artificial Intelligence, Coding, Computer Education, and STREAM learning from Kindergarten to Grade 12. Our structured approach combines conceptual understanding, hands-on projects, practical activities, and emerging technologies to develop creativity, critical thinking, problem-solving abilities, and future-ready skills."
+            primary="Explore Grade Wise Curriculum"
+            primaryHref="#grade-wise"
+            secondary="Talk to Our Robotics Experts"
+            ticker={['KG–12 Grade-Wise Curriculum', 'Robotics, AI & STREAM', 'NEP & NCF Alignment']}
+            video="/education/robotics-lab.mp4"
+            poster="/education/lab-gallery/students-pneumatics-project.webp"
+            videoLabel="Students building a pneumatics project in a school robotics lab"
+          />
+          <CurriculumStats />
         </main>
         <Footer />
       </>
