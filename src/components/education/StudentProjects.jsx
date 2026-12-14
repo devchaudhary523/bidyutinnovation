@@ -49,8 +49,7 @@ export default function StudentProjects() {
         <Aurora />
         <div className="relative mx-auto grid max-w-[80rem] gap-8 px-5 sm:px-10 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:px-16">
           <div>
-            <motion.p {...blurInView} className="flex items-center gap-4 text-[11px] font-medium tracking-[0.2em] text-cream/60 uppercase">
-              <span aria-hidden="true" className="h-px w-10 bg-white/25" />
+            <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium tracking-normal text-white normal-case backdrop-blur-sm">
               Student Projects
             </motion.p>
             <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(1.75rem,2.9vw,2.5rem)] leading-tight font-medium text-balance">

@@ -83,8 +83,7 @@ export default function WhatsIncluded() {
         <div className="mx-auto max-w-[80rem]">
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
             <div>
-              <motion.p {...blurInView} className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-[#4f46e5] uppercase">
-                <span className="h-px w-10 bg-[#4f46e5]" />
+              <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
                 What’s Included
               </motion.p>
               <motion.h2

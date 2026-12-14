@@ -12,9 +12,9 @@ export default function FeatureSection({ id, num, label, titleTop, titleAccent, 
       <section id={id} className={`bg-[#f7f7f7] p-5 text-[#111] sm:p-10 lg:p-20 ${joined ? 'pt-0 sm:pt-0 lg:pt-0' : ''}`}>
         <div className="grid gap-4 lg:grid-cols-2">
           <div className={`flex min-w-0 flex-col justify-center rounded-[20px] bg-white p-5 sm:p-8 lg:p-10 ${flip ? 'lg:order-2' : ''}`}>
-            <motion.p {...blurInView} className="flex items-center gap-4 text-[11px] font-medium tracking-[0.2em] text-[#6b6d80] uppercase">
+            <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
               <span className="text-[#4f46e5]">{num}</span>
-              <span aria-hidden="true" className="h-px w-10 bg-[#c9cad6]" />
+              <span aria-hidden="true" className="h-3 w-px bg-[#d4d4e0]" />
               {label}
             </motion.p>
             <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(1.75rem,2.5vw,2.25rem)] leading-tight font-medium text-balance">

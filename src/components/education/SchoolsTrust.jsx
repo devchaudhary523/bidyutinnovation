@@ -62,8 +62,7 @@ export default function SchoolsTrust() {
       <section id="schools" className="bg-white px-5 py-20 text-[#111] sm:px-10 lg:px-16 lg:py-28">
         <div className="mx-auto grid max-w-[80rem] items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div className="max-w-xl">
-            <motion.p {...blurInView} className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-[#4f46e5] uppercase">
-              <span className="h-px w-10 bg-[#4f46e5]" />
+            <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
               Schools we work with
             </motion.p>
             <motion.h2

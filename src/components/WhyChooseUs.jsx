@@ -12,10 +12,8 @@ export default function WhyChooseUs() {
             Desktop: heading, text and button beside the figure. */}
         <div className="flex w-full flex-col items-start lg:grid lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_auto_1fr] lg:gap-x-10">
           <div className="lg:col-start-1 lg:row-start-2">
-            <motion.p {...blurInView} className="text-sm tracking-[0.25em] text-[#4a5568] uppercase">
-              <span aria-hidden="true">| </span>
+            <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
               Why choose us
-              <span aria-hidden="true"> |</span>
             </motion.p>
             <motion.h2 {...blurInView} custom={0.15} className="mt-6 max-w-xl text-[clamp(2rem,3.4vw,2.75rem)] leading-tight font-medium text-balance text-[#111]">
               From First Circuit to Real-World Robots

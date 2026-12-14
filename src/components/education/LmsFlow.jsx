@@ -144,7 +144,7 @@ export default function LmsFlow() {
     <MotionConfig reducedMotion="user">
       <section id="lms" className="bg-white px-5 py-20 text-[#111] sm:px-10 lg:px-16 lg:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <motion.p {...blurInView} className="text-sm font-medium tracking-wide text-[#4f46e5] uppercase">
+          <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
             Innovation LMS
           </motion.p>
           <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05] font-medium tracking-tight text-balance">

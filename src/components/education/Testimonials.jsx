@@ -80,8 +80,7 @@ export default function Testimonials() {
     <MotionConfig reducedMotion="user">
       <section id="testimonials" className="overflow-hidden bg-white px-5 py-20 text-[#111] sm:px-10 lg:px-16 lg:py-28">
         <div className="mx-auto max-w-[80rem] text-center">
-          <motion.p {...blurInView} className="flex items-center justify-center gap-3 text-[11px] font-medium tracking-[0.2em] text-[#8b8da0] uppercase">
-            <span aria-hidden="true" className="h-px w-10 bg-[#4f46e5]" />
+          <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
             Testimonials
           </motion.p>
           <motion.h2

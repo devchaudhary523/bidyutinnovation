@@ -38,8 +38,7 @@ export default function InsideLabs() {
       <section id="inside-labs" className="relative overflow-hidden bg-night px-5 py-20 text-cream sm:px-10 lg:px-16 lg:py-28">
         <Aurora />
         <div className="relative mx-auto max-w-3xl text-center">
-          <motion.p {...blurInView} className="flex items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-[#a5a0ff] uppercase">
-            <span aria-hidden="true" className="h-px w-10 bg-[#a5a0ff]" />
+          <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium tracking-normal text-white normal-case backdrop-blur-sm">
             Inside our labs
           </motion.p>
           <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.1] font-medium tracking-tight text-balance">

@@ -22,8 +22,7 @@ export default function CompositeLabs() {
           </motion.div>
 
           <div className="flex min-w-0 flex-col justify-center rounded-[20px] bg-white p-5 sm:p-8 lg:p-10">
-            <motion.p {...blurInView} className="flex items-center gap-4 text-[11px] font-medium tracking-[0.2em] text-[#6b6d80] uppercase">
-              <span aria-hidden="true" className="h-px w-10 bg-[#c9cad6]" />
+            <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
               Composite &amp; Skill Labs
             </motion.p>
             <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(1.75rem,2.5vw,2.25rem)] leading-tight font-medium text-balance">

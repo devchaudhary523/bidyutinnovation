@@ -37,7 +37,7 @@ const PROGRAMMES = [
     num: '04',
     title: 'Teacher Training & Support',
     desc: 'Expert-led training, hands-on workshops, lesson planning, curriculum implementation, and ongoing academic and technical support to empower educators.',
-    href: `${SITE}/schools/teacher-training`,
+    href: '/education/teacher-training',
     Icon: IconPresentation,
     video: '/education/teacher-training.mp4',
     image: '/education/lab-gallery/educators-building-model.webp',
@@ -94,8 +94,7 @@ export default function ProgramsList() {
     <MotionConfig reducedMotion="user">
       <section id="programmes" className="bg-[#f7f7f7] px-5 py-20 text-[#111] sm:px-10 lg:px-20 lg:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <motion.p {...blurInView} className="flex items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-[#4f46e5] uppercase">
-            <span aria-hidden="true" className="h-px w-10 bg-[#4f46e5]" />
+          <motion.p {...blurInView} className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-[#e1e1ea] bg-white px-3 py-1.5 text-xs font-medium tracking-normal text-[#111] normal-case">
             Our Education Solutions
           </motion.p>
           <motion.h2 {...blurInView} custom={0.15} className="mt-5 text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.1] font-medium tracking-tight text-balance">

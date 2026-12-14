@@ -20,6 +20,9 @@ import SchoolCta from './components/education/SchoolCta'
 import Testimonials from './components/education/Testimonials'
 import ProgramsList from './components/education/ProgramsList'
 import PageHero from './components/education/PageHero'
+import ApproachTimeline from './components/education/ApproachTimeline'
+import TeacherConfidence from './components/education/TeacherConfidence'
+import TrainingApproach from './components/education/TrainingApproach'
 import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Footer from './components/footer/Footer'
@@ -99,6 +102,48 @@ function App() {
             image="/education/cta-teacher.webp"
             alt="A student and a teacher building a four-wheeled robot together"
             size={[1200, 638]}
+          />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
+  if (path === '/education/teacher-training') {
+    return (
+      <>
+        <Navbar />
+        <main>
+          <PageHero
+            crumbs={[{ label: 'Home', href: '/' }, { label: 'Education Solutions', href: '/education/solutions' }, { label: 'Teacher Training & Support' }]}
+            titleTop="Empowering Teachers Through"
+            titleAccent="Practical Robotics & AI Training"
+            text="Bidyut Innovation provides comprehensive, hands-on teacher training in Robotics, Artificial Intelligence, Coding, Computer Education, and STREAM learning. Our programmes equip educators with practical technical knowledge, structured teaching resources, and the confidence to deliver engaging, project-based classroom experiences."
+            primary="Train Your Teachers"
+            secondary="Talk to Our Training Team"
+            ticker={['Hands-On Training', 'Structured Learning', 'Ongoing Support']}
+            video="/education/teacher-training.mp4"
+            poster="/education/lab-gallery/educators-building-model.webp"
+            videoLabel="Teachers building a model with robotics kits in a training session"
+          />
+          <div aria-hidden="true" className="bg-white px-5 sm:px-10 lg:px-16">
+            <div className="mx-auto h-px max-w-[80rem] bg-linear-to-r from-transparent via-[#d4d4e0] to-transparent" />
+          </div>
+          <TrainingApproach />
+          <ApproachTimeline />
+          <TeacherConfidence />
+          <Testimonials />
+          <SchoolCta
+            id="empower-teachers"
+            title={
+              <>
+                Empower Your Teachers to Inspire <span className="text-[#a5a0ff]">Future Innovators</span>
+              </>
+            }
+            text="Equip your educators with the practical knowledge, technical skills, and teaching resources needed to deliver engaging Robotics, AI, Coding, and STREAM education. Let Bidyut Innovation help your school build a confident and future‑ready teaching team."
+            href="/about#contact"
+            centered
+            fullWidth
           />
         </main>
         <Footer />

@@ -31,6 +31,8 @@ export default function PageHero({
   video: videoSrc = ROBOTICS_LAB.video,
   poster = ROBOTICS_LAB.poster,
   videoLabel = ROBOTICS_LAB.videoLabel,
+  primary = 'Let’s Build Your Robotics Lab',
+  secondary = 'Talk to Our Robotics Experts',
 }) {
   const video = useRef(null)
 
@@ -77,10 +79,10 @@ export default function PageHero({
           </motion.p>
           <motion.div {...blurIn} custom={0.4} className="flex flex-wrap justify-center gap-3">
             <a href="/about#contact" className={`bg-brand text-white hover:bg-brand-dark ${BUTTON}`}>
-              Let’s Build Your Robotics Lab
+              {primary}
             </a>
             <a href="/about#contact" className={`border border-[#4f46e5] text-[#4f46e5] hover:bg-[#4f46e5]/8 ${BUTTON}`}>
-              Talk to Our Robotics Experts
+              {secondary}
             </a>
           </motion.div>
         </div>
