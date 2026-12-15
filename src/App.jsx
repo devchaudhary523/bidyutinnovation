@@ -36,6 +36,8 @@ import RoboticsHero from './components/robotics/RoboticsHero'
 import RoboticsEngineering from './components/robotics/RoboticsEngineering'
 import RoboticsLineup from './components/robotics/RoboticsLineup'
 import RoboticsShowcase from './components/robotics/RoboticsShowcase'
+import QuadrupedHero from './components/robotics/QuadrupedHero'
+import QuadrupedList from './components/robotics/QuadrupedList'
 import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Footer from './components/footer/Footer'
@@ -373,6 +375,58 @@ function App() {
             image="/education/cta-teacher.webp"
             alt="A student and a teacher building a four-wheeled robot together"
             size={[1200, 638]}
+          />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
+  if (path === '/robotics/quadrupeds') {
+    // The names, tags and lines are those on the main site's product list; so are its pictures (it reuses one for several platforms, and has none for two).
+    const wheeled = { img: '/robotics/quadrupeds/b2.webp', alt: 'Unitree wheeled-leg quadruped robot' }
+    const robots = [
+      { name: 'Unitree B2', tags: ['Industry'], ...wheeled, desc: 'Smart robotics for real-world challenges.' },
+      { name: 'Unitree B2-W', tags: ['Industry'], desc: 'Industrial intelligence on four legs.' },
+      { name: 'Unitree A2', tags: ['Industry', 'Research'], ...wheeled, desc: 'Powerful robots for real-world challenges.' },
+      { name: 'Unitree A2-W', tags: ['Industry', 'Research'], ...wheeled, desc: 'Legged agility, wheeled efficiency.' },
+      { name: 'Unitree GO2', tags: ['Education'], img: '/robotics/quadrupeds/go2-arm.webp', alt: 'Unitree Go2 quadruped with a robotic arm on its back', desc: 'Next-level robotics for education.' },
+      { name: 'Unitree GO2-W', tags: ['Education', 'Research'], desc: 'Next-gen all-terrain robotics.' },
+    ].map((r) => ({ ...r, href: '/about#contact' }))
+    const total = robots.length
+    return (
+      <>
+        <Navbar />
+        <main>
+          <QuadrupedHero
+            image="/robotics/quadruped-hero.webp"
+            mobileImage="/robotics/quadruped-hero-mobile.webp"
+            alt="A grey four-legged robot standing on a rocky ridge above misty purple mountains"
+            crumbs={[{ label: 'Home', href: '/' }, { label: 'Robotics & Industry · Quadrupeds' }]}
+            title="All-terrain mobility, autonomous payload."
+            text="Agile quadruped robot platforms equipped with autonomous navigation, high payload capacity, and extreme terrain traversal for industrial security, inspection, and education."
+            stats={[
+              { label: 'Platform family', value: 'Quadrupeds' },
+              { label: 'Total platforms', value: String(total) },
+              { label: 'Mobility', value: 'All-Terrain 3D LiDAR' },
+            ]}
+          />
+          <QuadrupedList robots={robots} groups={['Industry', 'Education', 'Research']} heading="Choose your quadruped platform" text="From classroom-ready companions to industrial inspectors, every platform is specified, integrated and supported by our engineers." />
+          <SchoolCta
+            id="quadruped-enquiry"
+            title={
+              <>
+                Tell us what <span className="text-[#a5a0ff]">needs automating.</span>
+              </>
+            }
+            text="Send us the task, the environment and the constraints. We will come back with a platform recommendation and a configuration."
+            href="/about#contact"
+            secondaryHref="/robotics"
+            primary="Talk to the Engineer"
+            secondary="See all robotics"
+            centered
+            backdrop="bg-[#f7f7f7]"
+            fullWidth
           />
         </main>
         <Footer />

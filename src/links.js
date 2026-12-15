@@ -68,6 +68,7 @@ export const LINKS = [
         },
         {
           label: 'Quadrupeds',
+          href: '/robotics/quadrupeds',
           icon: 'paw',
           desc: 'Four-legged robots for inspection and learning.',
           groups: [
@@ -76,18 +77,18 @@ export const LINKS = [
               icon: 'factory',
               desc: 'Deployed on the job.',
               robots: [
-                { name: 'Unitree B2', img: ROBOT_IMG('robots-04'), href: `${SITE}/robotics/quadrupeds` },
-                { name: 'Unitree B2-W', img: ROBOT_IMG('robots-05'), href: `${SITE}/robotics/quadrupeds` },
+                { name: 'Unitree B2', img: ROBOT_IMG('robots-04'), href: '/robotics/quadrupeds' },
+                { name: 'Unitree B2-W', img: ROBOT_IMG('robots-05'), href: '/robotics/quadrupeds' },
               ],
             },
-            { label: 'Education', icon: 'books', desc: 'For classrooms and labs.', robots: [{ name: 'Unitree Go2', img: ROBOT_IMG('robots-01'), href: `${SITE}/robotics/quadrupeds`, models: ['Go2 Air', 'Go2 Pro', 'Go2 EDU'] }] },
+            { label: 'Education', icon: 'books', desc: 'For classrooms and labs.', robots: [{ name: 'Unitree Go2', img: ROBOT_IMG('robots-01'), href: '/robotics/quadrupeds', models: ['Go2 Air', 'Go2 Pro', 'Go2 EDU'] }] },
             {
               label: 'Research',
               icon: 'flask',
               desc: 'Open platforms for R&D.',
               robots: [
-                { name: 'Unitree Go2 with arm', img: ROBOT_IMG('robots-02'), href: `${SITE}/robotics/quadrupeds` },
-                { name: 'Unitree B2', img: ROBOT_IMG('robots-04'), href: `${SITE}/robotics/quadrupeds` },
+                { name: 'Unitree Go2 with arm', img: ROBOT_IMG('robots-02'), href: '/robotics/quadrupeds' },
+                { name: 'Unitree B2', img: ROBOT_IMG('robots-04'), href: '/robotics/quadrupeds' },
               ],
             },
           ],
@@ -107,7 +108,7 @@ export const LINKS = [
     children: [
       { label: 'Robotics overview', href: `${SITE}/robotics` },
       { label: 'Humanoids', href: `${SITE}/robotics/humanoids` },
-      { label: 'Quadrupeds', href: `${SITE}/robotics/quadrupeds` },
+      { label: 'Quadrupeds', href: '/robotics/quadrupeds' },
       { label: 'Cobots', href: `${SITE}/robotics/cobots` },
       { label: 'Solutions', href: `${SITE}/robotics/solutions` },
       { label: 'Research', href: `${SITE}/robotics/research` },
@@ -140,7 +141,7 @@ export const FOOTER_COLUMNS = [
     title: 'Robotic Automation',
     links: [
       { label: 'Humanoid Robots', href: `${SITE}/robotics/humanoids` },
-      { label: 'Quadruped Robots', href: `${SITE}/robotics/quadrupeds` },
+      { label: 'Quadruped Robots', href: '/robotics/quadrupeds' },
       { label: 'Robotic Arms & Cobots', href: `${SITE}/robotics/cobots` },
       { label: 'Research & Development', href: `${SITE}/robotics/research` },
       { label: 'Industrial Automation', href: `${SITE}/robotics/solutions` },

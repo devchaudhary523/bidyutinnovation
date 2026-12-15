@@ -76,7 +76,7 @@ function RoboticsMenu({ data }) {
               {data.categories.map((c, i) => {
                 return (
                   <li key={c.label}>
-                    <button type="button" onPointerEnter={() => (setCat(i), setGrp(0))} onFocus={() => (setCat(i), setGrp(0))} onClick={() => (setCat(i), setGrp(0))} className={tile(cat === i)}>
+                    <button type="button" onPointerEnter={() => (setCat(i), setGrp(0))} onFocus={() => (setCat(i), setGrp(0))} onClick={() => (c.href ? (window.location.href = c.href) : (setCat(i), setGrp(0)))} className={tile(cat === i)}>
                       <span className="block flex-1">
                         <span className={title(cat === i)}>{c.label}</span>
                         <span className={text}>{c.desc}</span>
