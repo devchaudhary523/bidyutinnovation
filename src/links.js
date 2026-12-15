@@ -35,7 +35,7 @@ export const LINKS = [
   },
   {
     label: 'Robotics',
-    href: `${SITE}/robotics`,
+    href: '/robotics',
     // The three-column dropdown on desktop: category > group > robots. `children` is what the mobile menu lists.
     robotics: {
       heading: 'Robotics solutions',

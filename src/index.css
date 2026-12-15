@@ -173,3 +173,21 @@ body {
   .vmarquee-track { animation: none; }
   .vmarquee-track ul[aria-hidden] { display: none; }
 }
+
+@keyframes lineup-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes float-card {
+  from { transform: translateY(-9px); }
+  to { transform: translateY(9px); }
+}
+
+.float-card {
+  animation: float-card 6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-card { animation: none; }
+}

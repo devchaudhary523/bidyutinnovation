@@ -32,17 +32,25 @@ import LmsAccess from './components/education/LmsAccess'
 import ApproachTimeline from './components/education/ApproachTimeline'
 import TeacherConfidence from './components/education/TeacherConfidence'
 import TrainingApproach from './components/education/TrainingApproach'
+import RoboticsHero from './components/robotics/RoboticsHero'
+import RoboticsEngineering from './components/robotics/RoboticsEngineering'
+import RoboticsLineup from './components/robotics/RoboticsLineup'
+import RoboticsShowcase from './components/robotics/RoboticsShowcase'
 import AiBrain from './components/AiBrain'
 import Education from './components/Education'
 import Footer from './components/footer/Footer'
 import Hero from './components/Hero'
 import { SITE } from './links'
+import roboticsEngineeringVideo from './assets/Robot_waving_hand_greeting_923a0271_1080p.mp4'
+import roboticsHeroVideo from './assets/Robotics_commercial_production_p…_a554859d_gwr_video_mvp.mp4'
 import Navbar from './components/Navbar'
 import Offices from './components/Offices'
 import Partners from './components/Partners'
 import Robotics from './components/Robotics'
 import SideScroll from './components/SideScroll'
 import WhyChooseUs from './components/WhyChooseUs'
+
+const ROBOTICS_TITLES = ['Intelligence Redefined', 'Engineering Robotics', 'Innovative Learning']
 
 // There is no router: the page is picked by its address.
 const path = window.location.pathname.replace(/\/+$/, '')
@@ -365,6 +373,44 @@ function App() {
             image="/education/cta-teacher.webp"
             alt="A student and a teacher building a four-wheeled robot together"
             size={[1200, 638]}
+          />
+        </main>
+        <Footer />
+      </>
+    )
+  }
+
+  if (path === '/robotics') {
+    return (
+      <>
+        <Navbar />
+        <main>
+          <RoboticsHero
+            video={roboticsHeroVideo}
+            label="Bidyut Innovation robots in action"
+            titles={ROBOTICS_TITLES}
+            text="Humanoids, quadrupeds and collaborative arms for classrooms, research labs and industry."
+          />
+          <RoboticsEngineering video={roboticsEngineeringVideo} label="A humanoid robot waving hello" />
+          <RoboticsLineup />
+          <RoboticsShowcase
+            rows={[
+              {
+                portrait: { src: '/engineering/humanoid.webp', alt: 'Humanoid robot seen from a three-quarter angle', focus: [0.5, 0.25] },
+                clips: [
+                  { src: roboticsEngineeringVideo, label: 'A humanoid greeting the camera' },
+                  { src: roboticsHeroVideo, label: 'A humanoid in close-up' },
+                  { src: '/engineering/robot-retail.mp4', label: 'A robot working among supermarket shelves' },
+                ],
+              },
+              {
+                portrait: { src: '/engineering/quadruped.webp', alt: 'Unitree four-legged robot', focus: [0.5, 0.7] },
+                clips: [
+                  { src: '/engineering/robot-video.mp4', label: 'A four-legged robot being operated outdoors' },
+                  { src: 'https://bidyutinnovation.com/videos/C5275.MP4', label: 'A fire-rescue robot spraying water' },
+                ],
+              },
+            ]}
           />
         </main>
         <Footer />
