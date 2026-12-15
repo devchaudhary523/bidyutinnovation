@@ -26,6 +26,8 @@ export default function SchoolCta({
   centered = false,
   // With `centered`: keep the picture-free panel but align the words to the left.
   alignLeft = false,
+  // Where the second button goes, if not the same place as the first.
+  secondaryHref,
   primary = 'Let’s Build Your Robotics Lab',
   secondary = 'Talk to Our Robotics Experts',
   image = '/education/cta-students.webp',
@@ -54,7 +56,7 @@ export default function SchoolCta({
                 {primary}
                 <IconArrowRight size={16} stroke={2} aria-hidden="true" />
               </a>
-              <a href={href} className={`${button} bg-white text-[#111] hover:bg-cream`}>
+              <a href={secondaryHref ?? href} className={`${button} bg-white text-[#111] hover:bg-cream`}>
                 {secondary}
               </a>
             </motion.div>

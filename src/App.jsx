@@ -417,6 +417,22 @@ function App() {
             heading="Powering industrial automation & research across the globe"
             text="From premier manufacturing facilities to advanced research labs, our robotics platforms operate across top-tier industrial environments."
           />
+          <SchoolCta
+            id="robotics-enquiry"
+            title={
+              <>
+                Tell us what <span className="text-[#a5a0ff]">needs automating.</span>
+              </>
+            }
+            text="Send us the task, the environment and the constraints. We will come back with a platform recommendation and a configuration."
+            href="/about#contact"
+            secondaryHref="#robotics"
+            primary="Talk to the Engineer"
+            secondary="See products"
+            centered
+            backdrop="bg-[#f7f7f7]"
+            fullWidth
+          />
         </main>
         <Footer />
       </>
