@@ -412,6 +412,11 @@ function App() {
               },
             ]}
           />
+          <Partners
+            only="industry"
+            heading="Powering industrial automation & research across the globe"
+            text="From premier manufacturing facilities to advanced research labs, our robotics platforms operate across top-tier industrial environments."
+          />
         </main>
         <Footer />
       </>

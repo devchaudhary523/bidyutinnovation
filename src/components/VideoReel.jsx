@@ -42,11 +42,14 @@ export default function VideoReel({ clips, index, onChange }) {
       <div className="chamfer absolute inset-0 overflow-hidden bg-[#0b0a14]">
         <video
           ref={videoRef}
-          src={clips[index].src}
+          key={clips[index].src}
+          src={`${clips[index].src}#t=0.1`}
           aria-label={clips[index].label}
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
+          onLoadedData={(e) => visible && !paused && e.currentTarget.play().catch(() => {})}
+          onError={() => clips.length > 1 && onChange((index + 1) % clips.length)}
           onEnded={() => onChange((index + 1) % clips.length)}
           className="absolute inset-0 size-full object-cover"
         />

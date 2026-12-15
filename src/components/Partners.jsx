@@ -23,9 +23,12 @@ function LogoRow({ partners, reverse }) {
   )
 }
 
-export default function Partners() {
+// `only` limits it to one group (by id), which also drops the buttons that switch between groups.
+// `heading` and `text` replace the wording.
+export default function Partners({ only, heading = 'Partners in learning and industry', text = 'From Robotics & AI labs in schools to robotics platforms for manufacturing and research, Bidyut Innovations works with both educators and industry.' }) {
   const [active, setActive] = useState(0)
-  const group = PARTNER_GROUPS[active]
+  const groups = only ? PARTNER_GROUPS.filter((g) => g.id === only) : PARTNER_GROUPS
+  const group = groups[active]
   const half = Math.ceil(group.partners.length / 2)
   // The second row starts halfway through, so the rows don't mirror each other.
   const second = [...group.partners.slice(half), ...group.partners.slice(0, half)]
@@ -36,11 +39,12 @@ export default function Partners() {
         <div className="grid gap-4 lg:grid-cols-2">
           <motion.div {...blurInView} className="flex min-w-0 flex-col justify-center gap-8 rounded-[20px] bg-white p-5 sm:p-8 lg:min-h-[44.5rem] lg:p-10">
             <motion.h2 {...blurInView} custom={0.2} className="text-[28px] leading-snug font-medium text-balance text-[#111]">
-              Partners in learning and industry
+              {heading}
             </motion.h2>
 
+            {groups.length > 1 && (
             <motion.div {...blurInView} custom={0.35} role="group" aria-label="Kind of partner" className="flex flex-wrap gap-3">
-              {PARTNER_GROUPS.map(({ id, label }, i) => (
+              {groups.map(({ id, label }, i) => (
                 <button
                   key={id}
                   type="button"
@@ -54,6 +58,7 @@ export default function Partners() {
                 </button>
               ))}
             </motion.div>
+            )}
 
             <motion.div {...blurInView} custom={0.5}>
               {/* Keyed by group, so switching starts the rows afresh. The edges fade out. */}
@@ -64,7 +69,7 @@ export default function Partners() {
             </motion.div>
 
             <motion.p {...blurInView} custom={0.65} className="max-w-md text-base text-[#6b6b6b] sm:text-lg">
-              From Robotics &amp; AI labs in schools to robotics platforms for manufacturing and research, Bidyut Innovations works with both educators and industry.
+              {text}
             </motion.p>
           </motion.div>
 
