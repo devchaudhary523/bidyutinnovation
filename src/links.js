@@ -1,6 +1,8 @@
 // Page links, taken from the existing Bidyut website.
 export const SITE = 'https://bidyut-innovation.vercel.app'
 
+const ROBOT_IMG = (name) => `/archive-photos/${name}.webp`
+
 // Entries with "children" also open a dropdown.
 export const LINKS = [
   { label: 'Home', href: '/' },
@@ -34,6 +36,74 @@ export const LINKS = [
   {
     label: 'Robotics',
     href: `${SITE}/robotics`,
+    // The three-column dropdown on desktop: category > group > robots. `children` is what the mobile menu lists.
+    robotics: {
+      heading: 'Robotics solutions',
+      categories: [
+        {
+          label: 'Humanoids',
+          icon: 'robot',
+          desc: 'Bipedal robots for work, teaching and research.',
+          groups: [
+            { label: 'Industry', icon: 'factory', desc: 'Deployed on the job.', robots: [{ name: 'Unitree H1', img: ROBOT_IMG('robots-07'), href: `${SITE}/robotics/humanoids` }] },
+            {
+              label: 'Education',
+              icon: 'books',
+              desc: 'For classrooms and labs.',
+              robots: [
+                { name: 'G1 Educational Humanoid', img: ROBOT_IMG('robots-08'), href: `${SITE}/robotics/humanoids`, models: ['G1 Basic', 'G1 EDU U1', 'G1 EDU U2', 'G1 EDU U3', 'G1 EDU U4', 'G1 EDU U5', 'G1 EDU U6', 'G1 EDU U7', 'G1 EDU U8'] },
+                { name: 'Unitree R1', img: ROBOT_IMG('robots-08'), href: `${SITE}/robotics/humanoids` },
+              ],
+            },
+            {
+              label: 'Research',
+              icon: 'flask',
+              desc: 'Open platforms for R&D.',
+              robots: [
+                { name: 'Unitree H1', img: ROBOT_IMG('robots-07'), href: `${SITE}/robotics/humanoids` },
+                { name: 'Unitree G1', img: ROBOT_IMG('robots-08'), href: `${SITE}/robotics/humanoids` },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Quadrupeds',
+          icon: 'paw',
+          desc: 'Four-legged robots for inspection and learning.',
+          groups: [
+            {
+              label: 'Industry',
+              icon: 'factory',
+              desc: 'Deployed on the job.',
+              robots: [
+                { name: 'Unitree B2', img: ROBOT_IMG('robots-04'), href: `${SITE}/robotics/quadrupeds` },
+                { name: 'Unitree B2-W', img: ROBOT_IMG('robots-05'), href: `${SITE}/robotics/quadrupeds` },
+              ],
+            },
+            { label: 'Education', icon: 'books', desc: 'For classrooms and labs.', robots: [{ name: 'Unitree Go2', img: ROBOT_IMG('robots-01'), href: `${SITE}/robotics/quadrupeds`, models: ['Go2 Air', 'Go2 Pro', 'Go2 EDU'] }] },
+            {
+              label: 'Research',
+              icon: 'flask',
+              desc: 'Open platforms for R&D.',
+              robots: [
+                { name: 'Unitree Go2 with arm', img: ROBOT_IMG('robots-02'), href: `${SITE}/robotics/quadrupeds` },
+                { name: 'Unitree B2', img: ROBOT_IMG('robots-04'), href: `${SITE}/robotics/quadrupeds` },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Cobots',
+          icon: 'tool',
+          desc: 'Robotic arms that work safely beside people.',
+          groups: [
+            { label: 'Industry', icon: 'factory', desc: 'Deployed on the job.', robots: [{ name: 'Unitree Z1', img: ROBOT_IMG('robots-03'), href: `${SITE}/robotics/cobots` }] },
+            { label: 'Education', icon: 'books', desc: 'For classrooms and labs.', robots: [{ name: 'Unitree Z1', img: ROBOT_IMG('robots-03'), href: `${SITE}/robotics/cobots` }] },
+            { label: 'Research', icon: 'flask', desc: 'Open platforms for R&D.', robots: [{ name: 'Unitree Z1', img: ROBOT_IMG('robots-03'), href: `${SITE}/robotics/cobots` }] },
+          ],
+        },
+      ],
+    },
     children: [
       { label: 'Robotics overview', href: `${SITE}/robotics` },
       { label: 'Humanoids', href: `${SITE}/robotics/humanoids` },

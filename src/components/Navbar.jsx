@@ -1,6 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import { IconArrowRight, IconArticle, IconBooks, IconBuildingFactory2, IconDeviceLaptop, IconPresentation, IconRobot, IconTrophy } from '@tabler/icons-react'
+import { IconArrowRight, IconArrowUpRight, IconChevronRight } from '@tabler/icons-react'
 import { LINKS, SITE } from '../links'
 import { useIntro, useRevealed } from '../splash'
 import Aurora from './Aurora'
@@ -14,28 +14,20 @@ const reveal = {
   transition: { duration: 0.3 },
 }
 
-const MEGA_ICONS = { robot: IconRobot, tools: IconBuildingFactory2, books: IconBooks, teacher: IconPresentation, lms: IconDeviceLaptop, trophy: IconTrophy, blog: IconArticle }
-
-// The icon + title + description options and the "view all" strip, shared by the desktop panel and the mobile menu.
+// The title + description options + description options and the "view all" strip, shared by the desktop panel and the mobile menu.
 function MegaList({ mega, className }) {
   return (
     <ul className={className}>
-      {mega.items.map(({ label, desc, icon, href }) => {
-        const Icon = MEGA_ICONS[icon]
-        return (
+      {mega.items.map(({ label, desc, href }) => (
           <li key={href}>
             <a href={href} className="group/item -m-3 flex items-start gap-4 rounded-[12px] p-3 transition-colors hover:bg-brand/8 focus-visible:bg-brand/8">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-white transition-colors group-hover/item:bg-brand-dark">
-                <Icon size={20} stroke={1.8} aria-hidden="true" />
-              </span>
               <span className="block">
                 <span className="block text-base font-medium text-[#111] normal-case transition-colors group-hover/item:text-brand">{label}</span>
                 <span className="mt-1 block text-sm leading-snug font-normal tracking-normal text-[#6b6b7b] normal-case">{desc}</span>
               </span>
             </a>
           </li>
-        )
-      })}
+      ))}
       {/* Fills the rest of the last row: a dark strip with the hero's drifting light. */}
       <li className="relative col-span-full flex items-center justify-between gap-6 lg:col-span-2 overflow-hidden rounded-[10px] bg-night px-6 py-4 text-cream">
         <Aurora />
@@ -60,6 +52,117 @@ function MegaMenu({ mega }) {
         </div>
       </div>
     </motion.div>
+  )
+}
+
+// The Robotics dropdown, in the same style as the Education one: a title and a line of text,
+// soft hover tiles and the dark "view all" strip. Hover a category, then a group, to see its robots.
+function RoboticsMenu({ data }) {
+  const [cat, setCat] = useState(0)
+  const [grp, setGrp] = useState(0)
+  const category = data.categories[cat]
+  const group = category.groups[grp] ?? category.groups[0]
+  const tile = (active) => `group/item flex w-full cursor-pointer items-center gap-4 rounded-[12px] p-3 text-left transition-colors ${active ? 'bg-brand/8' : 'hover:bg-brand/8 focus-visible:bg-brand/8'}`
+  const title = (active) => `block text-base font-medium normal-case transition-colors ${active ? 'text-brand' : 'text-[#111] group-hover/item:text-brand'}`
+  const text = 'mt-0.5 block text-sm leading-snug font-normal tracking-normal text-[#6b6b7b] normal-case'
+
+  return (
+    <motion.div {...reveal} className="absolute top-full left-1/2 w-[min(64rem,calc(100vw-2.5rem))] -translate-x-1/2 pt-6">
+      <div className="overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-xl shadow-black/10">
+        <div className="px-10 py-8">
+          <p className="text-[11px] font-semibold tracking-[0.18em] text-[#6b6b7b] uppercase">{data.heading}</p>
+          <div className="mt-6 grid grid-cols-[1fr_1fr_1.25fr] gap-x-8">
+            <ul className="space-y-1">
+              {data.categories.map((c, i) => {
+                return (
+                  <li key={c.label}>
+                    <button type="button" onPointerEnter={() => (setCat(i), setGrp(0))} onFocus={() => (setCat(i), setGrp(0))} onClick={() => (setCat(i), setGrp(0))} className={tile(cat === i)}>
+                      <span className="block flex-1">
+                        <span className={title(cat === i)}>{c.label}</span>
+                        <span className={text}>{c.desc}</span>
+                      </span>
+                      <IconChevronRight size={16} stroke={2} className={cat === i ? 'text-brand' : 'text-[#8a8a98]'} aria-hidden="true" />
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            <ul className="space-y-1 border-l border-black/8 pl-8">
+              {category.groups.map((g, i) => {
+                const active = group === g
+                return (
+                  <li key={g.label}>
+                    <button type="button" onPointerEnter={() => setGrp(i)} onFocus={() => setGrp(i)} onClick={() => setGrp(i)} className={tile(active)}>
+                      <span className="block flex-1">
+                        <span className={title(active)}>{g.label}</span>
+                        <span className={text}>{g.desc}</span>
+                      </span>
+                      <IconChevronRight size={16} stroke={2} className={active ? 'text-brand' : 'text-[#8a8a98]'} aria-hidden="true" />
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="max-h-[22rem] overflow-x-hidden overflow-y-auto border-l border-black/8 pl-8">
+              <ul className="space-y-1">
+                {group.robots.map((r) => (
+                  <li key={`${group.label}-${r.name}`}>
+                    <a href={r.href} className="group/item flex items-start gap-4 rounded-[12px] p-3 transition-colors hover:bg-brand/8 focus-visible:bg-brand/8">
+                      <span className="size-12 shrink-0 overflow-hidden rounded-[8px] bg-[#f1f1f4] ring-1 ring-black/10">
+                        <img src={r.img} alt="" loading="lazy" className="size-full object-cover object-top" />
+                      </span>
+                      <span className="block flex-1">
+                        <span className="flex items-center justify-between gap-2 text-base font-medium text-[#111] normal-case transition-colors group-hover/item:text-brand">
+                          {r.name}
+                          <IconArrowUpRight size={14} stroke={2} className="shrink-0 text-[#8a8a98]" aria-hidden="true" />
+                        </span>
+                        {r.models && (
+                          <span className="mt-2 block space-y-1.5">
+                            {r.models.map((m) => (
+                              <span key={m} className="block text-sm font-normal tracking-normal text-[#6b6b7b] normal-case transition-colors hover:text-brand">
+                                {m}
+                              </span>
+                            ))}
+                          </span>
+                        )}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+// The same data as a plain list for the mobile menu.
+function RoboticsList({ data }) {
+  return (
+    <div className="space-y-4 px-3 pt-2 pb-4">
+      {data.categories.map((c) => (
+        <div key={c.label}>
+          <p className="text-sm font-semibold text-brand">{c.label}</p>
+          {c.groups.map((g) => (
+            <div key={g.label} className="mt-2 ml-3">
+              <p className="text-[11px] font-semibold tracking-[0.18em] text-[#6b6b7b] uppercase">{g.label}</p>
+              <ul className="mt-1.5 space-y-2">
+                {g.robots.map((r) => (
+                  <li key={r.name}>
+                    <a href={r.href} className="flex items-center gap-3 text-sm text-[#333]">
+                      <span className="size-10 shrink-0 overflow-hidden rounded-[8px] bg-[#f1f1f4] ring-1 ring-black/10"><img src={r.img} alt="" loading="lazy" className="size-full object-cover object-top" /></span>
+                      {r.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -150,7 +253,7 @@ export default function Navbar() {
         </a>
 
         <nav aria-label="Main" className="absolute top-0 right-(--end) left-(--end) hidden h-(--mid) items-center justify-center gap-[clamp(1rem,3vw,3rem)] lg:flex">
-          {LINKS.map(({ label, href, children, mega }, i) => (
+          {LINKS.map(({ label, href, children, mega, robotics }, i) => (
             <div
               key={label}
               className={`pointer-events-auto flex h-full items-center ${mega ? '' : 'relative'}`}
@@ -165,7 +268,8 @@ export default function Navbar() {
               </a>
               <AnimatePresence>
                 {mega && menu === label && <MegaMenu mega={mega} />}
-                {!mega && children && menu === label && (
+                {robotics && menu === label && <RoboticsMenu data={robotics} />}
+                {!mega && !robotics && children && menu === label && (
                   <motion.div {...reveal} className="absolute top-full left-1/2 -ml-28 pt-1">
                     <ul className="w-56 rounded-[4px] border border-black/10 bg-white p-2 text-sm shadow-xl shadow-black/10">
                       {children.map((child) => (
@@ -193,7 +297,7 @@ export default function Navbar() {
         <AnimatePresence>
           {mobileOpen && (
             <motion.nav {...reveal} id="mobile-menu" aria-label="Main" className="pointer-events-auto absolute inset-x-3 top-full mt-2 max-h-[calc(100svh-5rem)] overflow-y-auto rounded-[4px] border border-black/10 bg-white p-2 shadow-xl shadow-black/10 lg:hidden">
-              {LINKS.map(({ label, href, children, mega }) =>
+              {LINKS.map(({ label, href, children, mega, robotics }) =>
                 children ? (
                   <div key={label}>
                     <button type="button" aria-expanded={section === label} onClick={() => setSection(section === label ? null : label)} className={`flex w-full cursor-pointer items-center justify-between px-3 py-3.5 ${caps}`}>
@@ -201,8 +305,10 @@ export default function Navbar() {
                       <Plus open={section === label} />
                     </button>
                     {section === label && mega && <MegaList mega={mega} className="grid gap-5 px-3 pt-2 pb-4 sm:grid-cols-2" />}
+                    {section === label && robotics && <RoboticsList data={robotics} />}
                     {section === label &&
                       !mega &&
+                      !robotics &&
                       children.map((child) => (
                         <a key={child.href} href={child.href} className="block px-6 py-2 text-sm text-[#555]">
                           {child.label}
